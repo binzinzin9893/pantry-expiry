@@ -66,5 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Pantry Expiry cần camera để quét mã vạch trên bao bì thực phẩm. / Pantry Expiry needs the camera to scan barcodes on food packaging.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Pantry Expiry cần thư viện ảnh để bạn chọn ảnh mã vạch có sẵn. / Pantry Expiry needs the photo library so you can pick an existing barcode photo.</string>
 </dict>
 </plist>

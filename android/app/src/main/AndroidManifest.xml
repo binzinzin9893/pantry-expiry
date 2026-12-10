@@ -4,6 +4,11 @@
          declared by the plugin's own manifest. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- Barcode scanning (mobile_scanner). The camera is optional:
+         manual entry and picking a barcode photo from the library keep
+         working on devices without one. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <application
         android:label="Pantry Expiry"
         android:name="${applicationName}"

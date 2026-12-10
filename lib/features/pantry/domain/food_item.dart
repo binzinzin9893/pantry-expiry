@@ -60,6 +60,7 @@ class FoodItem {
     DateTime? purchaseDate,
     DateTime? openedDate,
     this.photoLocalPath,
+    String? barcode,
     String? note,
     this.state = FoodItemState.active,
     List<int> reminderOffsetsDays = const [7, 3, 1],
@@ -70,6 +71,9 @@ class FoodItem {
        expiryDate = _dateOnly(expiryDate),
        purchaseDate = purchaseDate == null ? null : _dateOnly(purchaseDate),
        openedDate = openedDate == null ? null : _dateOnly(openedDate),
+       barcode = (barcode == null || barcode.trim().isEmpty)
+           ? null
+           : barcode.trim(),
        note = (note == null || note.trim().isEmpty) ? null : note.trim(),
        reminderOffsetsDays = List<int>.unmodifiable(reminderOffsetsDays),
        createdAt = createdAt ?? DateTime.now(),
@@ -106,6 +110,11 @@ class FoodItem {
   final DateTime? purchaseDate;
   final DateTime? openedDate;
   final String? photoLocalPath;
+
+  /// Product barcode (EAN/UPC/QR payload) captured by scanning, if any.
+  /// Items stored before barcode scanning shipped have no barcode; the
+  /// field is optional so old documents keep loading unchanged.
+  final String? barcode;
   final String? note;
   final FoodItemState state;
 
@@ -148,6 +157,7 @@ class FoodItem {
     DateTime? purchaseDate,
     DateTime? openedDate,
     String? photoLocalPath,
+    String? barcode,
     String? note,
     FoodItemState? state,
     List<int>? reminderOffsetsDays,
@@ -165,6 +175,7 @@ class FoodItem {
       purchaseDate: purchaseDate ?? this.purchaseDate,
       openedDate: openedDate ?? this.openedDate,
       photoLocalPath: photoLocalPath ?? this.photoLocalPath,
+      barcode: barcode ?? this.barcode,
       note: note ?? this.note,
       state: state ?? this.state,
       reminderOffsetsDays: reminderOffsetsDays ?? this.reminderOffsetsDays,
@@ -185,6 +196,7 @@ class FoodItem {
       'purchaseDate': purchaseDate?.toIso8601String(),
       'openedDate': openedDate?.toIso8601String(),
       'photoLocalPath': photoLocalPath,
+      'barcode': barcode,
       'note': note,
       'state': state.name,
       'reminderOffsetsDays': reminderOffsetsDays,
@@ -210,6 +222,8 @@ class FoodItem {
       purchaseDate: _parseOptionalDate(json['purchaseDate']),
       openedDate: _parseOptionalDate(json['openedDate']),
       photoLocalPath: json['photoLocalPath'] as String?,
+      // Added with barcode scanning; absent in older documents.
+      barcode: json['barcode'] as String?,
       note: json['note'] as String?,
       state: FoodItemState.values.asNameMap()[json['state']] ??
           FoodItemState.active,
@@ -249,6 +263,7 @@ class FoodItem {
             purchaseDate == other.purchaseDate &&
             openedDate == other.openedDate &&
             photoLocalPath == other.photoLocalPath &&
+            barcode == other.barcode &&
             note == other.note &&
             state == other.state &&
             _intListEquals(reminderOffsetsDays, other.reminderOffsetsDays) &&
@@ -268,6 +283,7 @@ class FoodItem {
     purchaseDate,
     openedDate,
     photoLocalPath,
+    barcode,
     note,
     state,
     Object.hashAll(reminderOffsetsDays),

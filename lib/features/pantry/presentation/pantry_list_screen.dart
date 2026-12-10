@@ -7,8 +7,11 @@ import '../../../core/i18n/app_strings.dart';
 import '../../../core/paywall/paywall_gate.dart';
 import '../../../core/paywall/paywall_sheet.dart';
 import '../application/pantry_controller.dart';
+import '../data/open_food_facts_client.dart';
+import '../domain/barcode_prefill.dart';
 import '../domain/food_item.dart';
 import '../domain/food_template.dart';
+import 'barcode_scan_screen.dart';
 import 'food_item_form_screen.dart';
 
 /// "Use first" list: active items sorted by expiry date.
@@ -24,6 +27,7 @@ class PantryListScreen extends StatefulWidget {
     this.onItemUsedUp,
     this.onUnlockProForTesting,
     this.onToggleLanguage,
+    this.openFoodFactsClient,
   });
 
   final PantryController controller;
@@ -40,12 +44,19 @@ class PantryListScreen extends StatefulWidget {
   /// it to the shopping list.
   final void Function(BuildContext context, FoodItem item)? onItemUsedUp;
 
+  /// Online product lookup for unknown barcodes. Test seam; production
+  /// creates a real client. Local barcode memory is always checked first
+  /// and works fully offline.
+  final OpenFoodFactsClient? openFoodFactsClient;
+
   @override
   State<PantryListScreen> createState() => _PantryListScreenState();
 }
 
 class _PantryListScreenState extends State<PantryListScreen> {
   List<FoodTemplate> _templates = const [];
+  late final OpenFoodFactsClient _offClient =
+      widget.openFoodFactsClient ?? OpenFoodFactsClient();
 
   @override
   void initState() {
@@ -78,10 +89,51 @@ class _PantryListScreenState extends State<PantryListScreen> {
     );
   }
 
-  Future<void> _addItem() async {
+  /// Barcode resolution order: the user's own history first (offline),
+  /// then Open Food Facts when online, then an unknown prefill the user
+  /// names by hand. Never throws, never blocks manual entry.
+  Future<BarcodePrefill> _resolveBarcode(String code) async {
+    final remembered = findItemByBarcode(widget.controller.allItems, code);
+    if (remembered != null) {
+      return BarcodePrefill.fromItem(remembered);
+    }
+    final product = await _offClient.lookup(
+      code,
+      preferVietnamese: context.strings.language == AppLanguage.vi,
+    );
+    if (product != null) {
+      return BarcodePrefill(
+        barcode: code,
+        source: BarcodePrefillSource.openFoodFacts,
+        name: product.displayName,
+      );
+    }
+    return BarcodePrefill(
+      barcode: code,
+      source: BarcodePrefillSource.unknown,
+    );
+  }
+
+  Future<void> _scanAndAdd() async {
+    final prefill = await Navigator.of(context).push<BarcodePrefill>(
+      MaterialPageRoute(
+        builder: (_) => BarcodeScanScreen(resolveBarcode: _resolveBarcode),
+      ),
+    );
+    if (prefill == null || !mounted) {
+      return;
+    }
+    await _addItem(prefill: prefill);
+  }
+
+  Future<void> _addItem({BarcodePrefill? prefill}) async {
     final created = await Navigator.of(context).push<FoodItem>(
       MaterialPageRoute(
-        builder: (_) => FoodItemFormScreen(templates: _templates),
+        builder: (_) => FoodItemFormScreen(
+          templates: _templates,
+          prefill: prefill,
+          resolveBarcode: _resolveBarcode,
+        ),
       ),
     );
     if (created == null || !mounted) {
@@ -101,8 +153,11 @@ class _PantryListScreenState extends State<PantryListScreen> {
   Future<void> _editItem(FoodItem item) async {
     final updated = await Navigator.of(context).push<FoodItem>(
       MaterialPageRoute(
-        builder: (_) =>
-            FoodItemFormScreen(initial: item, templates: _templates),
+        builder: (_) => FoodItemFormScreen(
+          initial: item,
+          templates: _templates,
+          resolveBarcode: _resolveBarcode,
+        ),
       ),
     );
     if (updated != null) {
@@ -171,6 +226,12 @@ class _PantryListScreenState extends State<PantryListScreen> {
       appBar: AppBar(
         title: Text(context.strings.t('app_name')),
         actions: [
+          IconButton(
+            key: const ValueKey('scan-barcode-button'),
+            tooltip: context.strings.t('scan_title'),
+            onPressed: _scanAndAdd,
+            icon: const Icon(Icons.qr_code_scanner_outlined),
+          ),
           if (widget.onToggleLanguage != null)
             IconButton(
               key: const ValueKey('language-toggle-button'),

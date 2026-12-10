@@ -397,6 +397,64 @@
    "vi": "Mở khóa Pro cục bộ (chỉ để kiểm thử)"
   }
  },
+ "scan": {
+  "scan_title": {
+   "en": "Scan barcode",
+   "vi": "Quét mã vạch"
+  },
+  "scan_hint": {
+   "en": "Point the camera at the barcode on the pack",
+   "vi": "Đưa camera vào mã vạch trên bao bì"
+  },
+  "scan_flash": {
+   "en": "Flashlight",
+   "vi": "Đèn flash"
+  },
+  "scan_gallery": {
+   "en": "Pick a barcode photo from the library",
+   "vi": "Chọn ảnh mã vạch từ thư viện"
+  },
+  "scan_looking_up": {
+   "en": "Looking up this product…",
+   "vi": "Đang tra cứu sản phẩm…"
+  },
+  "scan_remembered": {
+   "en": "Recognised from your pantry — check the details before saving.",
+   "vi": "Đã nhận ra món quen thuộc trong tủ của bạn — kiểm tra lại trước khi lưu."
+  },
+  "scan_found_online": {
+   "en": "Found in the product database — check the name before saving.",
+   "vi": "Tìm thấy trong cơ sở dữ liệu sản phẩm — kiểm tra tên trước khi lưu."
+  },
+  "scan_not_found": {
+   "en": "No information for this code yet — just type the item name.",
+   "vi": "Chưa có thông tin cho mã này — bạn tự nhập tên món nhé."
+  },
+  "scan_no_barcode_in_image": {
+   "en": "No barcode found in that photo. Try another one.",
+   "vi": "Không tìm thấy mã vạch trong ảnh đó. Hãy thử ảnh khác."
+  },
+  "scan_permission_title": {
+   "en": "Camera permission is off",
+   "vi": "Quyền camera đang tắt"
+  },
+  "scan_permission_body": {
+   "en": "Pantry Expiry needs the camera only to scan barcodes. You can allow it in system settings, or keep adding items by hand.",
+   "vi": "Pantry Expiry chỉ dùng camera để quét mã vạch. Bạn có thể cấp quyền trong cài đặt hệ thống, hoặc tiếp tục thêm món bằng tay."
+  },
+  "scan_open_settings": {
+   "en": "Open settings",
+   "vi": "Mở cài đặt"
+  },
+  "scan_enter_manually": {
+   "en": "Add by hand instead",
+   "vi": "Thêm bằng tay"
+  },
+  "scan_barcode_label": {
+   "en": "Barcode: {code}",
+   "vi": "Mã vạch: {code}"
+  }
+ },
  "settings": {
   "settings_about": {
    "en": "About",

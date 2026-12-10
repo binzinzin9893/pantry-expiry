@@ -42,6 +42,8 @@ void main() {
     'food_item_added', // analytics event name
     'onboarding_done', // local-storage key
     'expiry_reminders', // Android notification channel ID (stable ID)
+    'product_name', // Open Food Facts API field name
+    'product_name_vi', // Open Food Facts API field name
   };
 
   /// Prefixes NotificationCopy expands to `<prefix>_title` /

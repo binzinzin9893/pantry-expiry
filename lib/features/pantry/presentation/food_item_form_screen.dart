@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/i18n/app_strings.dart';
+import '../domain/barcode_prefill.dart';
 import '../domain/food_item.dart';
 import '../domain/food_item_form_rules.dart';
 import '../domain/food_template.dart';
+import 'barcode_scan_screen.dart';
 
 /// Add/edit form for a [FoodItem].
 ///
@@ -12,10 +14,23 @@ import '../domain/food_template.dart';
 /// editing preserves identity, lifecycle state and audit fields of the
 /// original item.
 class FoodItemFormScreen extends StatefulWidget {
-  const FoodItemFormScreen({super.key, this.initial, this.templates = const []});
+  const FoodItemFormScreen({
+    super.key,
+    this.initial,
+    this.templates = const [],
+    this.prefill,
+    this.resolveBarcode,
+  });
 
   /// Item being edited, or null when adding a new one.
   final FoodItem? initial;
+
+  /// Barcode scan result used to pre-fill a new item, when the user
+  /// arrived here by scanning. Ignored while editing.
+  final BarcodePrefill? prefill;
+
+  /// Enables the in-form scan button when provided.
+  final BarcodeResolver? resolveBarcode;
 
   /// Quick-pick templates loaded from the bundled catalogue.
   final List<FoodTemplate> templates;
@@ -36,21 +51,33 @@ class _FoodItemFormScreenState extends State<FoodItemFormScreen> {
   late DateTime _expiryDate;
   late bool _remindersEnabled;
   FoodTemplate? _appliedTemplate;
+  String? _barcode;
+  BarcodePrefillSource? _prefillSource;
 
   @override
   void initState() {
     super.initState();
     final initial = widget.initial;
-    _nameController = TextEditingController(text: initial?.name ?? '');
+    final prefill = initial == null ? widget.prefill : null;
+    _nameController = TextEditingController(
+      text: initial?.name ?? prefill?.name ?? '',
+    );
     _quantityController = TextEditingController(
       text: _formatQuantity(initial?.quantity ?? 1),
     );
-    _unitController = TextEditingController(text: initial?.unit ?? 'item');
+    _unitController = TextEditingController(
+      text: initial?.unit ?? prefill?.unit ?? 'item',
+    );
     _noteController = TextEditingController(text: initial?.note ?? '');
-    _zone = initial?.zone ?? StorageZone.fridge;
+    _zone = initial?.zone ?? prefill?.zone ?? StorageZone.fridge;
     _expiryDate =
-        initial?.expiryDate ?? DateTime.now().add(const Duration(days: 7));
+        initial?.expiryDate ??
+        DateTime.now().add(
+          Duration(days: prefill?.suggestedShelfDays ?? 7),
+        );
     _remindersEnabled = initial?.remindersEnabled ?? true;
+    _barcode = initial?.barcode ?? prefill?.barcode;
+    _prefillSource = prefill?.source;
   }
 
   @override
@@ -106,6 +133,39 @@ class _FoodItemFormScreenState extends State<FoodItemFormScreen> {
     }
   }
 
+  Future<void> _scanBarcode() async {
+    final resolve = widget.resolveBarcode;
+    if (resolve == null) {
+      return;
+    }
+    final prefill = await Navigator.of(context).push<BarcodePrefill>(
+      MaterialPageRoute(
+        builder: (_) => BarcodeScanScreen(resolveBarcode: resolve),
+      ),
+    );
+    if (prefill == null || !mounted) {
+      return;
+    }
+    setState(() {
+      _barcode = prefill.barcode;
+      _prefillSource = prefill.source;
+      if (prefill.name != null) {
+        _nameController.text = prefill.name!;
+      }
+      if (prefill.unit != null) {
+        _unitController.text = prefill.unit!;
+      }
+      if (prefill.zone != null) {
+        _zone = prefill.zone!;
+      }
+      if (prefill.suggestedShelfDays != null) {
+        _expiryDate = DateTime.now().add(
+          Duration(days: prefill.suggestedShelfDays!),
+        );
+      }
+    });
+  }
+
   Future<void> _pickExpiryDate() async {
     final today = DateTime.now();
     final picked = await showDatePicker(
@@ -137,6 +197,7 @@ class _FoodItemFormScreenState extends State<FoodItemFormScreen> {
       purchaseDate: initial?.purchaseDate ?? now,
       openedDate: initial?.openedDate,
       photoLocalPath: initial?.photoLocalPath,
+      barcode: _barcode,
       note: _noteController.text,
       state: initial?.state ?? FoodItemState.active,
       reminderOffsetsDays:
@@ -165,6 +226,45 @@ class _FoodItemFormScreenState extends State<FoodItemFormScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            if (widget.resolveBarcode != null)
+              OutlinedButton.icon(
+                key: const ValueKey('form-scan-button'),
+                onPressed: _scanBarcode,
+                icon: const Icon(Icons.qr_code_scanner_outlined),
+                label: Text(strings.t('scan_title')),
+              ),
+            if (_prefillSource != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                strings.t(switch (_prefillSource!) {
+                  BarcodePrefillSource.memory => 'scan_remembered',
+                  BarcodePrefillSource.openFoodFacts => 'scan_found_online',
+                  BarcodePrefillSource.unknown => 'scan_not_found',
+                }),
+                key: const ValueKey('scan-prefill-banner'),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+            if (_barcode != null) ...[
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  const Icon(Icons.barcode_reader, size: 20),
+                  const SizedBox(width: 8),
+                  Text(
+                    strings.t(
+                      'scan_barcode_label',
+                      args: {'code': _barcode!},
+                    ),
+                    key: const ValueKey('form-barcode-value'),
+                  ),
+                ],
+              ),
+            ],
+            if (widget.resolveBarcode != null ||
+                _prefillSource != null ||
+                _barcode != null)
+              const SizedBox(height: 16),
             if (widget.templates.isNotEmpty)
               OutlinedButton.icon(
                 key: const ValueKey('template-picker-button'),
