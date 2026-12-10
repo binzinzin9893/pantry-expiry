@@ -206,6 +206,10 @@
    "en": "Unit",
    "vi": "Đơn vị"
   },
+  "unit_suggestions": {
+   "en": "Suggested units",
+   "vi": "Gợi ý đơn vị"
+  },
   "field_zone": {
    "en": "Storage",
    "vi": "Khu vực"

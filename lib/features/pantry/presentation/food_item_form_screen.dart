@@ -63,10 +63,18 @@ class _FoodItemFormScreenState extends State<FoodItemFormScreen> {
   }
 
   void _applyTemplate(FoodTemplate template) {
+    final suggested = template.unitsForLanguage(
+      english: context.strings.language == AppLanguage.en,
+    );
     setState(() {
       _appliedTemplate = template;
       _nameController.text = template.name;
-      _unitController.text = template.unit;
+      // Pre-fill the unit with the template's first suggested unit
+      // (milk -> ml, chicken pieces -> miếng) instead of the generic
+      // fallback; the user can still pick a chip or type freely.
+      _unitController.text = suggested.isNotEmpty
+          ? suggested.first
+          : template.unit;
       _zone = template.zone;
       _expiryDate = template.suggestedExpiry();
     });
@@ -247,6 +255,7 @@ class _FoodItemFormScreenState extends State<FoodItemFormScreen> {
                 Expanded(
                   flex: 3,
                   child: TextFormField(
+                    key: const ValueKey('food-unit-field'),
                     controller: _unitController,
                     decoration: InputDecoration(
                       labelText: strings.t('field_unit'),
@@ -256,8 +265,62 @@ class _FoodItemFormScreenState extends State<FoodItemFormScreen> {
                 ),
               ],
             ),
+            const SizedBox(height: 12),
+            // Quick-pick unit chips: the matched template's units for
+            // the current name, or the common set when nothing matches.
+            // The unit already in the field (e.g. a custom unit of the
+            // item being edited) is always kept as a chip so editing
+            // never silently drops it. Rebuilt from the controllers so
+            // suggestions follow typing without touching the text.
+            ListenableBuilder(
+              listenable: Listenable.merge([_nameController, _unitController]),
+              builder: (context, _) {
+                final current = _unitController.text.trim();
+                final suggestions = UnitSuggestions.forName(
+                  _nameController.text,
+                  widget.templates,
+                  english: strings.language == AppLanguage.en,
+                );
+                final chips = [
+                  if (current.isNotEmpty && !suggestions.contains(current))
+                    current,
+                  ...suggestions,
+                ];
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      strings.t('unit_suggestions'),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      children: [
+                        for (final unit in chips)
+                          ChoiceChip(
+                            key: ValueKey('unit-chip-$unit'),
+                            label: Text(unit),
+                            selected: current == unit,
+                            onSelected: (_) {
+                              _unitController.value = TextEditingValue(
+                                text: unit,
+                                selection: TextSelection.collapsed(
+                                  offset: unit.length,
+                                ),
+                              );
+                            },
+                          ),
+                      ],
+                    ),
+                  ],
+                );
+              },
+            ),
             const SizedBox(height: 16),
             TextFormField(
+              key: const ValueKey('food-note-field'),
               controller: _noteController,
               decoration: InputDecoration(
                 labelText: strings.t('field_note'),

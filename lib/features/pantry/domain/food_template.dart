@@ -18,6 +18,8 @@ class FoodTemplate {
     required this.unit,
     this.nameEn,
     this.isEstimate = false,
+    this.units = const [],
+    this.unitsEn = const [],
   });
 
   final String name;
@@ -32,6 +34,24 @@ class FoodTemplate {
   /// from a published food-storage guide (v2 catalogue provenance flag).
   final bool isEstimate;
 
+  /// Units this food is typically bought/measured in, Vietnamese
+  /// (v3 catalogue): milk -> [ml, Lít, hộp, chai], chicken pieces ->
+  /// [miếng, kg, khay], eggs -> [quả, vỉ, hộp]. Offered as quick-pick
+  /// chips in the item form; the user can always type a free unit.
+  final List<String> units;
+
+  /// English translations of [units], position-parallel to it.
+  final List<String> unitsEn;
+
+  /// The suggested units in the requested language, falling back to the
+  /// Vietnamese list when no English list exists.
+  List<String> unitsForLanguage({required bool english}) {
+    if (english && unitsEn.isNotEmpty) {
+      return unitsEn;
+    }
+    return units;
+  }
+
   /// Suggested expiry date when the item is stored on [fromDate].
   DateTime suggestedExpiry({DateTime? fromDate}) {
     final base = fromDate ?? DateTime.now();
@@ -40,13 +60,20 @@ class FoodTemplate {
   }
 
   factory FoodTemplate.fromJson(Map<String, dynamic> json) {
+    final units = _stringList(json['units']);
     return FoodTemplate(
       name: json['name'] as String,
       zone: StorageZone.values.byName(json['zone'] as String),
       suggestedDays: (json['suggestedDays'] as num).toInt(),
-      unit: (json['unit'] as String?) ?? 'item',
+      // The primary unit defaults to the first suggested unit, so
+      // applying a template pre-fills a sensible unit (milk -> ml).
+      unit:
+          (json['unit'] as String?) ??
+          (units.isNotEmpty ? units.first : 'item'),
       nameEn: json['nameEn'] as String?,
       isEstimate: (json['isEstimate'] as bool?) ?? false,
+      units: units,
+      unitsEn: _stringList(json['unitsEn']),
     );
   }
 
@@ -58,7 +85,92 @@ class FoodTemplate {
       'suggestedDays': suggestedDays,
       'unit': unit,
       'isEstimate': isEstimate,
+      if (units.isNotEmpty) 'units': units,
+      if (unitsEn.isNotEmpty) 'unitsEn': unitsEn,
     };
+  }
+
+  static List<String> _stringList(Object? value) {
+    if (value is List) {
+      return value.map((entry) => entry.toString()).toList(growable: false);
+    }
+    return const [];
+  }
+}
+
+/// Resolves which unit suggestions the item form shows for a food name.
+///
+/// A name matching a catalogue template (exactly, or by containment in
+/// either language) yields that template's units; anything else yields
+/// the common set. Suggestions never restrict input — the unit field
+/// stays free text.
+class UnitSuggestions {
+  const UnitSuggestions._();
+
+  /// Fallback set when the food is unknown: the units a Vietnamese
+  /// kitchen reaches for most.
+  static const List<String> commonVi = [
+    'cái',
+    'hộp',
+    'gói',
+    'chai',
+    'kg',
+    'g',
+    'Lít',
+    'ml',
+  ];
+
+  /// English counterpart of [commonVi], position-parallel to it.
+  static const List<String> commonEn = [
+    'piece',
+    'box',
+    'pack',
+    'bottle',
+    'kg',
+    'g',
+    'L',
+    'ml',
+  ];
+
+  /// The template whose units apply to [name], or null when no
+  /// catalogue entry matches.
+  static FoodTemplate? match(String name, List<FoodTemplate> templates) {
+    final needle = name.trim().toLowerCase();
+    if (needle.isEmpty) {
+      return null;
+    }
+    for (final template in templates) {
+      if (template.name.toLowerCase() == needle ||
+          template.nameEn?.toLowerCase() == needle) {
+        return template;
+      }
+    }
+    if (needle.length < 3) {
+      return null;
+    }
+    for (final template in templates) {
+      final vi = template.name.toLowerCase();
+      final en = template.nameEn?.toLowerCase();
+      if (vi.contains(needle) ||
+          needle.contains(vi) ||
+          (en != null && (en.contains(needle) || needle.contains(en)))) {
+        return template;
+      }
+    }
+    return null;
+  }
+
+  /// Suggested units for [name] in the requested language.
+  static List<String> forName(
+    String name,
+    List<FoodTemplate> templates, {
+    required bool english,
+  }) {
+    final template = match(name, templates);
+    if (template != null && template.units.isNotEmpty) {
+      return template.unitsForLanguage(english: english);
+    }
+    return english ? commonEn : commonVi;
   }
 }
 

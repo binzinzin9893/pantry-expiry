@@ -19,6 +19,11 @@ class AppTheme {
 
     return ThemeData(
       colorScheme: colorScheme,
+      // Bundled in pubspec.yaml (assets/fonts). One font family for the
+      // whole app so Vietnamese text renders with full, correctly
+      // stacked diacritics everywhere instead of depending on the
+      // device's stock font.
+      fontFamily: 'BeVietnamPro',
       useMaterial3: true,
       scaffoldBackgroundColor: colorScheme.surface,
       appBarTheme: AppBarTheme(

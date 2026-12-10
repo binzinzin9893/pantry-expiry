@@ -28,6 +28,11 @@ void main() {
     WidgetTester tester,
     StoredFoodItemRepository repository,
   ) async {
+    // A tall surface so the (now longer) item form fits without its
+    // lazy ListView disposing the fields a test needs to reach.
+    tester.view.physicalSize = const Size(1080, 2600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
     final strings = await loadTestStrings(tester);
     await tester.pumpWidget(
       PantryExpiryApp(foodItemRepository: repository, appStrings: strings),
