@@ -104,7 +104,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('food-save-button')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Please enter a name.'), findsOneWidget);
+    expect(find.text('Vui lòng nhập tên món.'), findsOneWidget);
     expect(await repository.loadItems(), isEmpty);
   });
 }

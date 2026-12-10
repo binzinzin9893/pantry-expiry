@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer' as developer;
 
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
@@ -21,8 +22,11 @@ enum AppLanguage {
 ///
 /// The catalogue is a nested JSON object: section -> key -> {vi, en}.
 /// Lookups flatten it to plain keys (`home_title`, `btn_save`, ...).
-/// A missing key falls back to the other language and finally to the key
-/// itself, so a catalogue gap degrades visibly instead of crashing.
+/// A key missing in the active language falls back to its English text;
+/// a key missing entirely falls back to the key itself and is logged, so
+/// a catalogue gap degrades visibly instead of crashing. The coverage
+/// test in `test/core/i18n/catalogue_coverage_test.dart` fails the build
+/// long before either fallback can trigger in production.
 class AppStrings {
   const AppStrings({required this.language, required this.table});
 
@@ -78,7 +82,11 @@ class AppStrings {
   /// `{name}` placeholders in the catalogue text are filled from [args].
   String t(String key, {Map<String, String> args = const {}}) {
     final entry = table[key];
-    var text = entry?[language.code] ?? entry?[AppLanguage.vi.code] ?? key;
+    final resolved = entry?[language.code] ?? entry?[AppLanguage.en.code];
+    if (resolved == null) {
+      developer.log('Missing catalogue key: $key', name: 'PantryExpiry.I18n');
+    }
+    var text = resolved ?? key;
     for (final arg in args.entries) {
       text = text.replaceAll('{${arg.key}}', arg.value);
     }

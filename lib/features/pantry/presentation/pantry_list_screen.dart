@@ -142,7 +142,11 @@ class _PantryListScreenState extends State<PantryListScreen> {
       callback(context, item);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Marked "${item.name}" as used up')),
+        SnackBar(
+          content: Text(
+            context.strings.t('used_up_toast', args: {'item': item.name}),
+          ),
+        ),
       );
     }
   }
@@ -153,7 +157,11 @@ class _PantryListScreenState extends State<PantryListScreen> {
       return;
     }
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Marked "${item.name}" as discarded')),
+      SnackBar(
+        content: Text(
+          context.strings.t('discarded_toast', args: {'item': item.name}),
+        ),
+      ),
     );
   }
 
@@ -167,8 +175,8 @@ class _PantryListScreenState extends State<PantryListScreen> {
             IconButton(
               key: const ValueKey('language-toggle-button'),
               tooltip: context.strings.language == AppLanguage.vi
-                  ? 'English'
-                  : 'Tiếng Việt',
+                  ? context.strings.t('language_name_en')
+                  : context.strings.t('language_name_vi'),
               onPressed: widget.onToggleLanguage,
               icon: const Icon(Icons.translate_outlined),
             ),
@@ -195,10 +203,10 @@ class _PantryListScreenState extends State<PantryListScreen> {
             return const Center(child: CircularProgressIndicator());
           }
           if (controller.loadError != null) {
-            return const Center(
+            return Center(
               child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Text('Could not load your pantry items.'),
+                padding: const EdgeInsets.all(24),
+                child: Text(context.strings.t('load_error_pantry')),
               ),
             );
           }
@@ -324,7 +332,7 @@ class _FoodItemTile extends StatelessWidget {
             side: BorderSide(color: statusColor),
           ),
           PopupMenuButton<_ItemAction>(
-            tooltip: 'Item actions',
+            tooltip: strings.t('item_actions'),
             onSelected: (action) {
               switch (action) {
                 case _ItemAction.edit:
@@ -342,13 +350,13 @@ class _FoodItemTile extends StatelessWidget {
                 value: _ItemAction.edit,
                 child: Text(context.strings.t('btn_edit')),
               ),
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: _ItemAction.usedUp,
-                child: Text('Mark as used up'),
+                child: Text(context.strings.t('action_mark_used_up')),
               ),
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: _ItemAction.discard,
-                child: Text('Discard'),
+                child: Text(context.strings.t('action_discard')),
               ),
               PopupMenuItem(
                 value: _ItemAction.delete,

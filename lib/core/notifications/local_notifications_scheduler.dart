@@ -32,16 +32,27 @@ int notificationIdForKey(String key) {
 /// reboot rescheduling) is NOT verified in the build sandbox — see the
 /// "not yet verified on a real device" section of the project README.
 class LocalNotificationsScheduler implements NotificationScheduler {
-  LocalNotificationsScheduler({FlutterLocalNotificationsPlugin? plugin})
-    : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
+  LocalNotificationsScheduler({
+    FlutterLocalNotificationsPlugin? plugin,
+    String channelName = 'Expiry reminders',
+    String channelDescription =
+        'Reminders before food items reach their expiry date.',
+  }) : _plugin = plugin ?? FlutterLocalNotificationsPlugin(),
+       _androidChannelName = channelName,
+       _androidChannelDescription = channelDescription;
 
   final FlutterLocalNotificationsPlugin _plugin;
   bool _initialized = false;
 
   static const String _androidChannelId = 'expiry_reminders';
-  static const String _androidChannelName = 'Expiry reminders';
-  static const String _androidChannelDescription =
-      'Reminders before food items reach their expiry date.';
+
+  /// Channel name/description shown in the system notification settings.
+  /// Localized by the caller from the string catalogue (`notif_channel_*`
+  /// keys) at startup. Android freezes a channel's name/description at
+  /// creation, so a later in-app language switch cannot rename it — the
+  /// same platform limit every localized app lives with.
+  final String _androidChannelName;
+  final String _androidChannelDescription;
 
   @override
   Future<void> initialize() async {
@@ -108,7 +119,7 @@ class LocalNotificationsScheduler implements NotificationScheduler {
   Future<void> schedule(ExpiryReminderRequest request) async {
     await initialize();
     final scheduled = tz.TZDateTime.from(request.scheduledAt, tz.local);
-    const details = NotificationDetails(
+    final details = NotificationDetails(
       android: AndroidNotificationDetails(
         _androidChannelId,
         _androidChannelName,
@@ -116,7 +127,7 @@ class LocalNotificationsScheduler implements NotificationScheduler {
         importance: Importance.high,
         priority: Priority.high,
       ),
-      iOS: DarwinNotificationDetails(),
+      iOS: const DarwinNotificationDetails(),
     );
 
     try {

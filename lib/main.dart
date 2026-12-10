@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'app.dart';
+import 'core/i18n/app_strings.dart';
 import 'core/notifications/local_notifications_scheduler.dart';
 import 'core/paywall/local_entitlement_gate.dart';
 import 'core/storage/file_local_store.dart';
@@ -22,7 +23,23 @@ Future<void> main() async {
   // Warm up the notification plugin (timezone + channels) in the
   // background; scheduling also initialises lazily on first use, and the
   // permission prompt itself is deferred until the first reminder exists.
-  final notificationScheduler = LocalNotificationsScheduler();
+  // The Android channel name/description come from the string catalogue
+  // (default language) so the system settings show localized text; a
+  // catalogue failure keeps the English defaults.
+  var channelName = 'Expiry reminders';
+  var channelDescription =
+      'Reminders before food items reach their expiry date.';
+  try {
+    final strings = await AppStrings.load();
+    channelName = strings.t('notif_channel_name');
+    channelDescription = strings.t('notif_channel_description');
+  } catch (_) {
+    // Keep the English defaults above.
+  }
+  final notificationScheduler = LocalNotificationsScheduler(
+    channelName: channelName,
+    channelDescription: channelDescription,
+  );
   unawaited(notificationScheduler.initialize());
 
   // Local entitlement gate: the Pro flag lives on the device so Free/Pro

@@ -176,35 +176,41 @@ class _PantryExpiryAppState extends State<PantryExpiryApp> {
     final strings = _strings;
     final ready = strings != null && _onboardingResolved;
 
-    return MaterialApp(
-      title: 'Pantry Expiry',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
-      themeMode: ThemeMode.system,
-      home: !ready
-          ? const Scaffold(
-              body: Center(child: CircularProgressIndicator()),
-            )
-          : AppStringsScope(
-              strings: strings,
-              child: _showOnboarding
-                  ? OnboardingScreen(
-                      onFinished: () => unawaited(_finishOnboarding()),
-                    )
-                  : PantryHomeScreen(
-                      pantryController: _pantryController,
-                      shoppingController: _shoppingController,
-                      analyticsService: widget.analyticsService,
-                      paywallGate: widget.paywallGate,
-                      onToggleLanguage: _toggleLanguage,
-                      onUnlockProForTesting: switch (widget.paywallGate) {
-                        final LocalEntitlementGate gate =>
-                          () => gate.setProUnlocked(true),
-                        _ => null,
-                      },
-                    ),
-            ),
+    // The scope wraps MaterialApp, NOT just the home route: dialogs,
+    // bottom sheets and pushed routes live in the Navigator's overlay as
+    // siblings of the home route, so a scope placed inside `home` is
+    // invisible to them and their lookups degrade to raw keys (the
+    // shopping-dialog bug found on device, 2026-12-10). Above the
+    // Navigator, every route sees the same catalogue.
+    return AppStringsScope(
+      strings: strings ?? AppStrings.unloaded.withLanguage(_language),
+      child: MaterialApp(
+        title: 'Pantry Expiry',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light(),
+        darkTheme: AppTheme.dark(),
+        themeMode: ThemeMode.system,
+        home: !ready
+            ? const Scaffold(
+                body: Center(child: CircularProgressIndicator()),
+              )
+            : _showOnboarding
+            ? OnboardingScreen(
+                onFinished: () => unawaited(_finishOnboarding()),
+              )
+            : PantryHomeScreen(
+                pantryController: _pantryController,
+                shoppingController: _shoppingController,
+                analyticsService: widget.analyticsService,
+                paywallGate: widget.paywallGate,
+                onToggleLanguage: _toggleLanguage,
+                onUnlockProForTesting: switch (widget.paywallGate) {
+                  final LocalEntitlementGate gate =>
+                    () => gate.setProUnlocked(true),
+                  _ => null,
+                },
+              ),
+      ),
     );
   }
 }

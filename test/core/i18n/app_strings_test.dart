@@ -32,11 +32,31 @@ void main() {
     expect(AppStrings.unloaded.t('home_title'), 'home_title');
   });
 
-  test('the bundled catalogue ships all 91 verified string pairs', () async {
+  test('fallback for a language gap is the English text, not the raw key',
+      () {
+    const gapFixture = '''
+  {
+    "home": {
+      "only_en": {"en": "Only in English"},
+      "only_vi": {"vi": "Chỉ có tiếng Việt"}
+    }
+  }
+  ''';
+    final vi = AppStrings.parse(gapFixture);
+    final en = AppStrings.parse(gapFixture, language: AppLanguage.en);
+
+    // Missing in the active language -> English text.
+    expect(vi.t('only_en'), 'Only in English');
+    expect(en.t('only_en'), 'Only in English');
+    // Missing in English too -> the key itself (and a log line).
+    expect(en.t('only_vi'), 'only_vi');
+  });
+
+  test('the bundled catalogue ships all 116 verified string pairs', () async {
     final vi = await AppStrings.load();
     final en = await AppStrings.load(language: AppLanguage.en);
 
-    expect(vi.keyCount, 91);
+    expect(vi.keyCount, 116);
     for (final key in [
       'app_name',
       'btn_save',

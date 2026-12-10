@@ -48,18 +48,16 @@ class PaywallSheet extends StatelessWidget {
               style: theme.textTheme.titleSmall,
             ),
             const SizedBox(height: 8),
-            const Text(
-              'Unlimited items, multiple households, waste reports and '
-              'printable labels will live behind this paywall. Payments are '
-              'not connected yet.',
-            ),
+            Text(context.strings.t('paywall_body')),
             const SizedBox(height: 20),
             SizedBox(
               width: double.infinity,
               child: FilledButton(
                 onPressed: null,
                 child: Text(
-                  gate.isProUnlocked ? 'Pro unlocked' : 'Coming soon',
+                  gate.isProUnlocked
+                      ? context.strings.t('paywall_state_unlocked')
+                      : context.strings.t('paywall_state_coming_soon'),
                 ),
               ),
             ),
@@ -75,7 +73,7 @@ class PaywallSheet extends StatelessWidget {
                       Navigator.of(context).pop();
                     }
                   },
-                  child: const Text('Unlock Pro locally (testing only)'),
+                  child: Text(context.strings.t('paywall_unlock_testing')),
                 ),
               ),
             ],

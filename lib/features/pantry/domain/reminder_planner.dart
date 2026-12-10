@@ -21,8 +21,10 @@ class PlannedReminder {
   /// Builds the platform request for this reminder.
   ///
   /// When [copy] resolves catalogue text for this offset (7/3/1 days or
-  /// the expiry day), the localized title/body are used; otherwise the
-  /// original hard-coded English copy remains as the fallback.
+  /// the expiry day), the localized title/body are used. Custom offsets
+  /// use the catalogue's generic localized copy instead. The hard-coded
+  /// English copy below remains only as the last resort for when no
+  /// catalogue is loaded at all.
   ExpiryReminderRequest toRequest(
     FoodItem item, {
     NotificationCopy copy = const NotificationCopy(),
@@ -34,6 +36,15 @@ class PlannedReminder {
         id: key,
         title: localizedTitle,
         body: localizedBody,
+        scheduledAt: scheduledAt,
+      );
+    }
+    final genericBody = copy.genericBodyFor(offsetDays, item.name);
+    if (genericBody != null) {
+      return ExpiryReminderRequest(
+        id: key,
+        title: copy.genericTitle ?? 'Pantry Expiry',
+        body: genericBody,
         scheduledAt: scheduledAt,
       );
     }

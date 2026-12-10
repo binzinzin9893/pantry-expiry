@@ -2,6 +2,12 @@
 ///
 /// Kept widget-free so the rules are unit-testable and reusable by any form
 /// implementation (mobile form today, another surface later).
+///
+/// The message constants below are the canonical English wording kept for
+/// domain-level callers and tests. The form itself never shows them
+/// directly: it maps a failed rule to the localized catalogue keys
+/// `field_name_required` / `field_quantity_invalid`, whose English text
+/// matches these constants.
 class FoodItemFormRules {
   const FoodItemFormRules._();
 

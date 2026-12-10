@@ -52,6 +52,28 @@ void main() {
     );
   });
 
+  test('generic copy covers custom offsets in both languages', () {
+    expect(
+      NotificationCopy(vi).genericBodyFor(5, 'Sữa'),
+      '"Sữa" còn 5 ngày nữa là hết hạn.',
+    );
+    expect(
+      NotificationCopy(en).genericBodyFor(5, 'Milk'),
+      '"Milk" expires in 5 days.',
+    );
+    expect(
+      NotificationCopy(vi).genericBodyFor(0, 'Sữa'),
+      '"Sữa" hết hạn hôm nay.',
+    );
+    expect(
+      NotificationCopy(en).genericBodyFor(1, 'Milk'),
+      '"Milk" expires tomorrow.',
+    );
+    expect(NotificationCopy(vi).genericTitle, 'Pantry Expiry');
+    expect(const NotificationCopy().genericBodyFor(5, 'Sữa'), isNull);
+    expect(NotificationCopy(vi).genericBodyFor(-1, 'Sữa'), isNull);
+  });
+
   test('returns null without a catalogue or for custom offsets', () {
     expect(const NotificationCopy().titleFor(7), isNull);
     expect(const NotificationCopy().bodyFor(7, 'Sữa'), isNull);
@@ -94,11 +116,11 @@ void main() {
       expect(request.body, '"Sữa tươi" expires in 7 days.');
     });
 
-    test('falls back for offsets the catalogue does not cover', () {
+    test('uses the generic localized copy for custom offsets', () {
       final request = reminder(5).toRequest(item, copy: NotificationCopy(vi));
 
       expect(request.title, 'Pantry Expiry');
-      expect(request.body, '"Sữa tươi" expires in 5 days.');
+      expect(request.body, '"Sữa tươi" còn 5 ngày nữa là hết hạn.');
     });
   });
 }

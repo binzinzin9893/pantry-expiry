@@ -49,10 +49,10 @@ class ShoppingListScreen extends StatelessWidget {
             return const Center(child: CircularProgressIndicator());
           }
           if (controller.loadError != null) {
-            return const Center(
+            return Center(
               child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Text('Could not load your shopping list.'),
+                padding: const EdgeInsets.all(24),
+                child: Text(context.strings.t('load_error_shopping')),
               ),
             );
           }
@@ -70,7 +70,7 @@ class ShoppingListScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 8),
             children: [
               if (suggestions.isNotEmpty) ...[
-                const _SectionHeader('Suggestions'),
+                _SectionHeader(context.strings.t('shopping_suggestions')),
                 for (final item in suggestions)
                   _SuggestionTile(
                     item: item,
@@ -185,15 +185,15 @@ class _SuggestionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final reason = item.state == FoodItemState.usedUp
-        ? 'Used up — restock?'
-        : 'Expired — restock?';
+        ? context.strings.t('suggestion_used_up')
+        : context.strings.t('suggestion_expired');
     return ListTile(
       leading: const Icon(Icons.lightbulb_outline),
       title: Text(item.name),
       subtitle: Text(reason),
       trailing: IconButton(
         key: ValueKey('suggestion-add-${item.id}'),
-        tooltip: 'Add to shopping list',
+        tooltip: context.strings.t('shopping_add'),
         icon: const Icon(Icons.add_circle_outline),
         onPressed: onAdd,
       ),

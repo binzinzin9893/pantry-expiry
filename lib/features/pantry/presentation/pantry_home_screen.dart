@@ -48,7 +48,9 @@ class _PantryHomeScreenState extends State<PantryHomeScreen> {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text('Marked "${item.name}" as used up'),
+          content: Text(
+            context.strings.t('used_up_toast', args: {'item': item.name}),
+          ),
           action: SnackBarAction(
             label: context.strings.t('shopping_add'),
             onPressed: () {

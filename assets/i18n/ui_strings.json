@@ -53,12 +53,32 @@
   "btn_undo": {
    "en": "Undo",
    "vi": "Hoàn tác"
+  },
+  "load_error_pantry": {
+   "en": "Could not load your pantry items.",
+   "vi": "Không tải được các món trong tủ."
+  },
+  "load_error_shopping": {
+   "en": "Could not load your shopping list.",
+   "vi": "Không tải được danh sách mua sắm."
   }
  },
  "home": {
+  "action_discard": {
+   "en": "Discard",
+   "vi": "Bỏ đi"
+  },
+  "action_mark_used_up": {
+   "en": "Mark as used up",
+   "vi": "Đánh dấu đã dùng hết"
+  },
   "days_left": {
    "en": "{n} days left",
    "vi": "Còn {n} ngày"
+  },
+  "discarded_toast": {
+   "en": "Marked \"{item}\" as discarded",
+   "vi": "Đã đánh dấu \"{item}\" là đã bỏ đi"
   },
   "empty_all": {
    "en": "Nothing here yet — add your first item.",
@@ -100,6 +120,18 @@
    "en": "Your pantry",
    "vi": "Tủ của bạn"
   },
+  "item_actions": {
+   "en": "Item actions",
+   "vi": "Thao tác với món"
+  },
+  "language_name_en": {
+   "en": "English",
+   "vi": "English"
+  },
+  "language_name_vi": {
+   "en": "Tiếng Việt",
+   "vi": "Tiếng Việt"
+  },
   "search_placeholder": {
    "en": "Search items…",
    "vi": "Tìm món…"
@@ -115,6 +147,10 @@
   "sort_name": {
    "en": "By name",
    "vi": "Theo tên"
+  },
+  "used_up_toast": {
+   "en": "Marked \"{item}\" as used up",
+   "vi": "Đã đánh dấu \"{item}\" là đã dùng hết"
   }
  },
  "item_form": {
@@ -150,6 +186,10 @@
    "en": "E.g. Fresh milk, Chicken…",
    "vi": "Ví dụ: Sữa tươi, Thịt gà…"
   },
+  "field_name_required": {
+   "en": "Please enter a name.",
+   "vi": "Vui lòng nhập tên món."
+  },
   "field_note": {
    "en": "Note (optional)",
    "vi": "Ghi chú (không bắt buộc)"
@@ -158,9 +198,21 @@
    "en": "Quantity",
    "vi": "Số lượng"
   },
+  "field_quantity_invalid": {
+   "en": "Enter a quantity greater than zero.",
+   "vi": "Nhập số lượng lớn hơn 0."
+  },
+  "field_unit": {
+   "en": "Unit",
+   "vi": "Đơn vị"
+  },
   "field_zone": {
    "en": "Storage",
    "vi": "Khu vực"
+  },
+  "preset_days_count": {
+   "en": "~{n} days",
+   "vi": "~{n} ngày"
   },
   "preset_search": {
    "en": "Search presets…",
@@ -216,6 +268,14 @@
    "en": "7 days left",
    "vi": "Còn 7 ngày nữa"
   },
+  "notif_channel_description": {
+   "en": "Reminders before food items reach their expiry date.",
+   "vi": "Nhắc trước khi món ăn tới hạn dùng."
+  },
+  "notif_channel_name": {
+   "en": "Expiry reminders",
+   "vi": "Nhắc hạn dùng"
+  },
   "notif_expired_body": {
    "en": "{item} has expired — check it before using it.",
    "vi": "{item} đã hết hạn — kiểm tra trước khi dùng nhé."
@@ -223,6 +283,18 @@
   "notif_expired_title": {
    "en": "Expired",
    "vi": "Đã hết hạn"
+  },
+  "notif_generic_days": {
+   "en": "\"{item}\" expires in {n} days.",
+   "vi": "\"{item}\" còn {n} ngày nữa là hết hạn."
+  },
+  "notif_generic_today": {
+   "en": "\"{item}\" expires today.",
+   "vi": "\"{item}\" hết hạn hôm nay."
+  },
+  "notif_generic_tomorrow": {
+   "en": "\"{item}\" expires tomorrow.",
+   "vi": "\"{item}\" hết hạn vào ngày mai."
   },
   "notif_permission_body": {
    "en": "We'll only remind you when something is about to expire — no ads, no noise.",
@@ -272,6 +344,10 @@
    "en": "[PENDING — suggestion: Unlimited shopping lists]",
    "vi": "[CHỜ CHỐT — gợi ý: Danh sách mua sắm không giới hạn]"
   },
+  "paywall_body": {
+   "en": "Unlimited items, multiple households, waste reports and printable labels will live behind this paywall. Payments are not connected yet.",
+   "vi": "Không giới hạn số món, nhiều hộ gia đình, báo cáo lãng phí và nhãn in được sẽ nằm sau gói Pro này. Thanh toán chưa được kết nối."
+  },
   "paywall_continue_free": {
    "en": "Continue with Free",
    "vi": "Tiếp tục với bản miễn phí"
@@ -300,9 +376,21 @@
    "en": "Restore purchase",
    "vi": "Khôi phục mua hàng"
   },
+  "paywall_state_coming_soon": {
+   "en": "Coming soon",
+   "vi": "Sắp ra mắt"
+  },
+  "paywall_state_unlocked": {
+   "en": "Pro unlocked",
+   "vi": "Đã mở khóa Pro"
+  },
   "paywall_subheadline": {
    "en": "Every feature, no limits.",
    "vi": "Dùng hết mọi tính năng, không giới hạn."
+  },
+  "paywall_unlock_testing": {
+   "en": "Unlock Pro locally (testing only)",
+   "vi": "Mở khóa Pro cục bộ (chỉ để kiểm thử)"
   }
  },
  "settings": {
@@ -368,9 +456,21 @@
    "en": "Your list is empty — items about to expire can be added here to buy again.",
    "vi": "Danh sách trống — món sắp hết hạn có thể thêm vào đây để mua bù."
   },
+  "shopping_suggestions": {
+   "en": "Suggestions",
+   "vi": "Gợi ý"
+  },
   "shopping_title": {
    "en": "Shopping list",
    "vi": "Danh sách mua sắm"
+  },
+  "suggestion_expired": {
+   "en": "Expired — restock?",
+   "vi": "Đã hết hạn — mua bù?"
+  },
+  "suggestion_used_up": {
+   "en": "Used up — restock?",
+   "vi": "Đã dùng hết — mua bù?"
   }
  },
  "zones": {

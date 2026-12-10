@@ -86,8 +86,7 @@ class _FoodItemFormScreenState extends State<FoodItemFormScreen> {
                 child: Text(
                   '${template.name} • '
                   '${_zoneLabel(strings, template.zone)} • '
-                  '~${template.suggestedDays} '
-                  '${strings.language == AppLanguage.vi ? 'ngày' : 'days'}',
+                  '${strings.t('preset_days_count', args: {'n': '${template.suggestedDays}'})}',
                 ),
               ),
           ],
@@ -189,7 +188,10 @@ class _FoodItemFormScreenState extends State<FoodItemFormScreen> {
                 hintText: strings.t('field_name_placeholder'),
                 border: const OutlineInputBorder(),
               ),
-              validator: FoodItemFormRules.validateName,
+              validator: (value) =>
+                  FoodItemFormRules.validateName(value) == null
+                  ? null
+                  : strings.t('field_name_required'),
               textInputAction: TextInputAction.next,
             ),
             const SizedBox(height: 16),
@@ -235,7 +237,10 @@ class _FoodItemFormScreenState extends State<FoodItemFormScreen> {
                     keyboardType: const TextInputType.numberWithOptions(
                       decimal: true,
                     ),
-                    validator: FoodItemFormRules.validateQuantity,
+                    validator: (value) =>
+                        FoodItemFormRules.validateQuantity(value) == null
+                        ? null
+                        : strings.t('field_quantity_invalid'),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -243,9 +248,9 @@ class _FoodItemFormScreenState extends State<FoodItemFormScreen> {
                   flex: 3,
                   child: TextFormField(
                     controller: _unitController,
-                    decoration: const InputDecoration(
-                      labelText: 'Unit',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: strings.t('field_unit'),
+                      border: const OutlineInputBorder(),
                     ),
                   ),
                 ),
