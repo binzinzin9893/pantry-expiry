@@ -6,7 +6,10 @@ plugins {
 
 android {
     namespace = "com.pantryexpiry.pantry_expiry"
-    compileSdk = flutter.compileSdkVersion
+    // Pinned to 37 (above flutter.compileSdkVersion = 36): flutter_local_notifications
+    // and androidx.core 1.19 require apps to compile against API 37+, otherwise
+    // :app:checkReleaseAarMetadata fails. targetSdk stays on the Flutter default.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
