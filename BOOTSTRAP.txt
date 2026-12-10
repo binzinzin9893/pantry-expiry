@@ -1,0 +1,2 @@
+Repository initialized via API so the first code push can use the Git Data API.
+This file is removed by the first real commit.
