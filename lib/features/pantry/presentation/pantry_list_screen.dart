@@ -6,6 +6,7 @@ import '../../../core/analytics/analytics_service.dart';
 import '../../../core/i18n/app_strings.dart';
 import '../../../core/paywall/paywall_gate.dart';
 import '../../../core/paywall/paywall_sheet.dart';
+import '../../../core/platform/platform_capabilities.dart';
 import '../application/pantry_controller.dart';
 import '../data/open_food_facts_client.dart';
 import '../domain/barcode_prefill.dart';
@@ -108,13 +109,20 @@ class _PantryListScreenState extends State<PantryListScreen> {
         name: product.displayName,
       );
     }
-    return BarcodePrefill(
-      barcode: code,
-      source: BarcodePrefillSource.unknown,
-    );
+    return BarcodePrefill(barcode: code, source: BarcodePrefillSource.unknown);
   }
 
   Future<void> _scanAndAdd() async {
+    if (!barcodeScanningSupported) {
+      // No mobile_scanner implementation on Windows/Linux: explain in
+      // the current language instead of opening a dead camera screen.
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(context.strings.t('scan_not_supported_desktop')),
+        ),
+      );
+      return;
+    }
     final prefill = await Navigator.of(context).push<BarcodePrefill>(
       MaterialPageRoute(
         builder: (_) => BarcodeScanScreen(resolveBarcode: _resolveBarcode),

@@ -71,6 +71,14 @@ class LocalNotificationsScheduler implements NotificationScheduler {
 
     const settings = InitializationSettings(
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      // Windows toast notifications (flutter_local_notifications_windows).
+      // The GUID identifies the activation callback and must stay stable
+      // across releases; appUserModelId groups the toasts under the app.
+      windows: WindowsInitializationSettings(
+        appName: 'Pantry Expiry',
+        appUserModelId: 'PantryExpiry.App',
+        guid: '6414d321-0354-43f1-a009-29e39290fb9e',
+      ),
       iOS: DarwinInitializationSettings(
         // Permissions are requested contextually via requestPermissions(),
         // not when the app first opens.
@@ -128,6 +136,7 @@ class LocalNotificationsScheduler implements NotificationScheduler {
         priority: Priority.high,
       ),
       iOS: const DarwinNotificationDetails(),
+      windows: const WindowsNotificationDetails(),
     );
 
     try {

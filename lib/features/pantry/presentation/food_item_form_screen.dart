@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/i18n/app_strings.dart';
+import '../../../core/platform/platform_capabilities.dart';
 import '../domain/barcode_prefill.dart';
 import '../domain/food_item.dart';
 import '../domain/food_item_form_rules.dart';
@@ -72,9 +73,7 @@ class _FoodItemFormScreenState extends State<FoodItemFormScreen> {
     _zone = initial?.zone ?? prefill?.zone ?? StorageZone.fridge;
     _expiryDate =
         initial?.expiryDate ??
-        DateTime.now().add(
-          Duration(days: prefill?.suggestedShelfDays ?? 7),
-        );
+        DateTime.now().add(Duration(days: prefill?.suggestedShelfDays ?? 7));
     _remindersEnabled = initial?.remindersEnabled ?? true;
     _barcode = initial?.barcode ?? prefill?.barcode;
     _prefillSource = prefill?.source;
@@ -136,6 +135,14 @@ class _FoodItemFormScreenState extends State<FoodItemFormScreen> {
   Future<void> _scanBarcode() async {
     final resolve = widget.resolveBarcode;
     if (resolve == null) {
+      return;
+    }
+    if (!barcodeScanningSupported) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(context.strings.t('scan_not_supported_desktop')),
+        ),
+      );
       return;
     }
     final prefill = await Navigator.of(context).push<BarcodePrefill>(
@@ -200,8 +207,7 @@ class _FoodItemFormScreenState extends State<FoodItemFormScreen> {
       barcode: _barcode,
       note: _noteController.text,
       state: initial?.state ?? FoodItemState.active,
-      reminderOffsetsDays:
-          initial?.reminderOffsetsDays ?? const [7, 3, 1],
+      reminderOffsetsDays: initial?.reminderOffsetsDays ?? const [7, 3, 1],
       remindersEnabled: _remindersEnabled,
       createdAt: initial?.createdAt ?? now,
       updatedAt: now,
@@ -252,10 +258,7 @@ class _FoodItemFormScreenState extends State<FoodItemFormScreen> {
                   const Icon(Icons.barcode_reader, size: 20),
                   const SizedBox(width: 8),
                   Text(
-                    strings.t(
-                      'scan_barcode_label',
-                      args: {'code': _barcode!},
-                    ),
+                    strings.t('scan_barcode_label', args: {'code': _barcode!}),
                     key: const ValueKey('form-barcode-value'),
                   ),
                 ],
@@ -434,15 +437,16 @@ class _FoodItemFormScreenState extends State<FoodItemFormScreen> {
               title: Text(strings.t('reminder_label')),
               subtitle: Text(strings.t('reminder_days')),
               value: _remindersEnabled,
-              onChanged: (value) =>
-                  setState(() => _remindersEnabled = value),
+              onChanged: (value) => setState(() => _remindersEnabled = value),
             ),
             const SizedBox(height: 16),
             FilledButton(
               key: const ValueKey('food-save-button'),
               onPressed: _save,
               child: Text(
-                widget.isEditing ? strings.t('btn_save') : strings.t('add_title'),
+                widget.isEditing
+                    ? strings.t('btn_save')
+                    : strings.t('add_title'),
               ),
             ),
           ],

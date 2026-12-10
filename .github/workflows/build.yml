@@ -1,4 +1,4 @@
-name: Build Pantry Expiry (iOS IPA + Android APK)
+name: Build Pantry Expiry (iOS IPA + Android APK + Windows zip)
 
 # Manual trigger only: run from the Actions tab when a test build is needed.
 on:
@@ -86,4 +86,44 @@ jobs:
         with:
           name: PantryExpiry-Android-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
+
+  build-windows:
+    name: Windows release build
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter (match local toolchain)
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.2'
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify (analyze + test)
+        run: |
+          flutter analyze
+          flutter test
+
+      - name: Build Windows release
+        run: flutter build windows --release
+
+      # The Release folder is the runnable unit (exe + DLLs + data\);
+      # zip it whole so testers can unzip and double-click the exe.
+      - name: Package Windows build
+        shell: pwsh
+        run: |
+          Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath PantryExpiry-Windows.zip
+          Get-Item PantryExpiry-Windows.zip | Select-Object Name, Length
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PantryExpiry-Windows-zip
+          path: PantryExpiry-Windows.zip
           retention-days: 14

@@ -190,14 +190,28 @@ class _PantryExpiryAppState extends State<PantryExpiryApp> {
         theme: AppTheme.light(),
         darkTheme: AppTheme.dark(),
         themeMode: ThemeMode.system,
+        // Desktop windows can be far wider than a phone: cap the content
+        // column so lists/forms stay readable instead of stretching edge
+        // to edge. No effect at phone widths.
+        builder: (context, child) {
+          if (child == null) {
+            return const SizedBox.shrink();
+          }
+          final width = MediaQuery.sizeOf(context).width;
+          if (width <= 900) {
+            return child;
+          }
+          return Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 900),
+              child: child,
+            ),
+          );
+        },
         home: !ready
-            ? const Scaffold(
-                body: Center(child: CircularProgressIndicator()),
-              )
+            ? const Scaffold(body: Center(child: CircularProgressIndicator()))
             : _showOnboarding
-            ? OnboardingScreen(
-                onFinished: () => unawaited(_finishOnboarding()),
-              )
+            ? OnboardingScreen(onFinished: () => unawaited(_finishOnboarding()))
             : PantryHomeScreen(
                 pantryController: _pantryController,
                 shoppingController: _shoppingController,
@@ -205,8 +219,9 @@ class _PantryExpiryAppState extends State<PantryExpiryApp> {
                 paywallGate: widget.paywallGate,
                 onToggleLanguage: _toggleLanguage,
                 onUnlockProForTesting: switch (widget.paywallGate) {
-                  final LocalEntitlementGate gate =>
-                    () => gate.setProUnlocked(true),
+                  final LocalEntitlementGate gate => () => gate.setProUnlocked(
+                    true,
+                  ),
                   _ => null,
                 },
               ),

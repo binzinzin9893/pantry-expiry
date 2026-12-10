@@ -52,11 +52,11 @@ void main() {
     expect(en.t('only_vi'), 'only_vi');
   });
 
-  test('the bundled catalogue ships all 131 verified string pairs', () async {
+  test('the bundled catalogue ships all 132 verified string pairs', () async {
     final vi = await AppStrings.load();
     final en = await AppStrings.load(language: AppLanguage.en);
 
-    expect(vi.keyCount, 131);
+    expect(vi.keyCount, 132);
     for (final key in [
       'app_name',
       'btn_save',

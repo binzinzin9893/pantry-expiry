@@ -453,6 +453,10 @@
   "scan_barcode_label": {
    "en": "Barcode: {code}",
    "vi": "Mã vạch: {code}"
+  },
+  "scan_not_supported_desktop": {
+   "en": "Barcode scanning is not available on this device yet — please add the item by hand.",
+   "vi": "Quét mã vạch chưa dùng được trên thiết bị này — bạn thêm món bằng tay nhé."
   }
  },
  "settings": {
