@@ -1,0 +1,394 @@
+{
+ "app": {
+  "app_name": {
+   "en": "Pantry Expiry",
+   "vi": "Pantry Expiry"
+  },
+  "app_tagline": {
+   "en": "Expiry dates at a glance",
+   "vi": "Hạn dùng trong tầm tay"
+  }
+ },
+ "common": {
+  "btn_add": {
+   "en": "Add",
+   "vi": "Thêm"
+  },
+  "btn_back": {
+   "en": "Back",
+   "vi": "Quay lại"
+  },
+  "btn_cancel": {
+   "en": "Cancel",
+   "vi": "Hủy"
+  },
+  "btn_delete": {
+   "en": "Delete",
+   "vi": "Xóa"
+  },
+  "btn_done": {
+   "en": "Done",
+   "vi": "Xong"
+  },
+  "btn_edit": {
+   "en": "Edit",
+   "vi": "Sửa"
+  },
+  "btn_get_started": {
+   "en": "Get started",
+   "vi": "Bắt đầu"
+  },
+  "btn_next": {
+   "en": "Next",
+   "vi": "Tiếp theo"
+  },
+  "btn_save": {
+   "en": "Save",
+   "vi": "Lưu"
+  },
+  "btn_skip": {
+   "en": "Skip",
+   "vi": "Bỏ qua"
+  },
+  "btn_undo": {
+   "en": "Undo",
+   "vi": "Hoàn tác"
+  }
+ },
+ "home": {
+  "days_left": {
+   "en": "{n} days left",
+   "vi": "Còn {n} ngày"
+  },
+  "empty_all": {
+   "en": "Nothing here yet — add your first item.",
+   "vi": "Chưa có món nào — thêm món đầu tiên nhé."
+  },
+  "empty_expired": {
+   "en": "Nothing expired.",
+   "vi": "Không có món nào hết hạn."
+  },
+  "empty_expiring": {
+   "en": "Nothing expiring soon.",
+   "vi": "Không có món nào sắp hết hạn."
+  },
+  "expired_days_ago": {
+   "en": "Expired {n} days ago",
+   "vi": "Hết hạn {n} ngày trước"
+  },
+  "expires_today": {
+   "en": "Expires today",
+   "vi": "Hết hạn hôm nay"
+  },
+  "expires_tomorrow": {
+   "en": "Expires tomorrow",
+   "vi": "Hết hạn ngày mai"
+  },
+  "filter_all": {
+   "en": "All",
+   "vi": "Tất cả"
+  },
+  "filter_expired": {
+   "en": "Expired",
+   "vi": "Đã hết hạn"
+  },
+  "filter_expiring": {
+   "en": "Expiring soon",
+   "vi": "Sắp hết hạn"
+  },
+  "home_title": {
+   "en": "Your pantry",
+   "vi": "Tủ của bạn"
+  },
+  "search_placeholder": {
+   "en": "Search items…",
+   "vi": "Tìm món…"
+  },
+  "sort_expiry": {
+   "en": "By expiry date",
+   "vi": "Theo hạn dùng"
+  },
+  "sort_label": {
+   "en": "Sort",
+   "vi": "Sắp xếp"
+  },
+  "sort_name": {
+   "en": "By name",
+   "vi": "Theo tên"
+  }
+ },
+ "item_form": {
+  "add_title": {
+   "en": "Add item",
+   "vi": "Thêm món"
+  },
+  "delete_confirm_body": {
+   "en": "{item} will be removed from your pantry.",
+   "vi": "{item} sẽ bị xóa khỏi tủ của bạn."
+  },
+  "delete_confirm_title": {
+   "en": "Delete this item?",
+   "vi": "Xóa món này?"
+  },
+  "deleted_toast": {
+   "en": "Deleted {item}",
+   "vi": "Đã xóa {item}"
+  },
+  "edit_title": {
+   "en": "Edit item",
+   "vi": "Sửa món"
+  },
+  "field_expiry": {
+   "en": "Expiry date",
+   "vi": "Hạn dùng"
+  },
+  "field_name": {
+   "en": "Item name",
+   "vi": "Tên món"
+  },
+  "field_name_placeholder": {
+   "en": "E.g. Fresh milk, Chicken…",
+   "vi": "Ví dụ: Sữa tươi, Thịt gà…"
+  },
+  "field_note": {
+   "en": "Note (optional)",
+   "vi": "Ghi chú (không bắt buộc)"
+  },
+  "field_quantity": {
+   "en": "Quantity",
+   "vi": "Số lượng"
+  },
+  "field_zone": {
+   "en": "Storage",
+   "vi": "Khu vực"
+  },
+  "preset_search": {
+   "en": "Search presets…",
+   "vi": "Tìm trong món mẫu…"
+  },
+  "preset_suggestion": {
+   "en": "Suggested date: {date} — please check the date printed on the package.",
+   "vi": "Hạn gợi ý: {date} — kiểm tra hạn in trên bao bì nhé."
+  },
+  "preset_title": {
+   "en": "Pick from presets",
+   "vi": "Chọn món mẫu"
+  },
+  "reminder_days": {
+   "en": "7 / 3 / 1 days before",
+   "vi": "Trước 7 / 3 / 1 ngày"
+  },
+  "reminder_label": {
+   "en": "Remind me before expiry",
+   "vi": "Nhắc trước hạn"
+  }
+ },
+ "meta": {
+  "app": "Pantry Expiry",
+  "author": "Muse 9",
+  "date": "2026-12-10",
+  "notes": "Hạn gợi ý trong app là ước tính — hạn in trên bao bì luôn ưu tiên hơn. {item} = tên món, {n} = số ngày, {date} = ngày gợi ý.",
+  "source": "Giao việc phụ tá tin Sổ 05:01 ngày 10/12/2026 (Muse chính, đặc tả MVP đã được anh Thông duyệt)",
+  "version": "v1"
+ },
+ "notifications": {
+  "notif_1d_body": {
+   "en": "{item} expires tomorrow — a good day to use it.",
+   "vi": "{item} hết hạn vào ngày mai — dùng hôm nay là vừa."
+  },
+  "notif_1d_title": {
+   "en": "Expires tomorrow",
+   "vi": "Ngày mai hết hạn"
+  },
+  "notif_3d_body": {
+   "en": "{item} expires in 3 days.",
+   "vi": "{item} còn 3 ngày nữa là hết hạn."
+  },
+  "notif_3d_title": {
+   "en": "3 days left",
+   "vi": "Còn 3 ngày nữa"
+  },
+  "notif_7d_body": {
+   "en": "{item} expires in 7 days — plan to use it this week.",
+   "vi": "{item} còn 7 ngày là hết hạn — lên kế hoạch dùng trong tuần này nhé."
+  },
+  "notif_7d_title": {
+   "en": "7 days left",
+   "vi": "Còn 7 ngày nữa"
+  },
+  "notif_expired_body": {
+   "en": "{item} has expired — check it before using it.",
+   "vi": "{item} đã hết hạn — kiểm tra trước khi dùng nhé."
+  },
+  "notif_expired_title": {
+   "en": "Expired",
+   "vi": "Đã hết hạn"
+  },
+  "notif_permission_body": {
+   "en": "We'll only remind you when something is about to expire — no ads, no noise.",
+   "vi": "App chỉ nhắc khi món sắp hết hạn — không quảng cáo, không làm phiền."
+  },
+  "notif_permission_title": {
+   "en": "Turn on notifications so you never miss an expiry date",
+   "vi": "Bật thông báo để không bỏ lỡ hạn dùng"
+  }
+ },
+ "onboarding": {
+  "onboard_1_body": {
+   "en": "Pick from ready-made presets or type your own — we'll suggest an expiry date.",
+   "vi": "Chọn món mẫu có sẵn hoặc gõ tên món — app gợi ý sẵn hạn dùng cho bạn."
+  },
+  "onboard_1_title": {
+   "en": "Log items in seconds",
+   "vi": "Ghi món trong vài giây"
+  },
+  "onboard_2_body": {
+   "en": "Gentle reminders 7, 3 and 1 day ahead — no scares, just in time to use things up.",
+   "vi": "Nhắc nhẹ trước 7, 3 và 1 ngày — không hù dọa, chỉ để bạn kịp dùng."
+  },
+  "onboard_2_title": {
+   "en": "A gentle nudge before things expire",
+   "vi": "Nhắc trước khi hết hạn"
+  },
+  "onboard_3_body": {
+   "en": "No account needed, works offline. Your items stay on your device.",
+   "vi": "Không cần tài khoản, dùng được ngoại tuyến. Món của bạn chỉ ở trên máy của bạn."
+  },
+  "onboard_3_title": {
+   "en": "Your data stays on your phone",
+   "vi": "Dữ liệu ở trên máy của bạn"
+  }
+ },
+ "paywall": {
+  "paywall_benefit_1": {
+   "en": "[PENDING — suggestion: Unlimited items]",
+   "vi": "[CHỜ CHỐT — gợi ý: Không giới hạn số món]"
+  },
+  "paywall_benefit_2": {
+   "en": "[PENDING — suggestion: Full 7 / 3 / 1-day reminders]",
+   "vi": "[CHỜ CHỐT — gợi ý: Nhắc hạn đầy đủ 7 / 3 / 1 ngày]"
+  },
+  "paywall_benefit_3": {
+   "en": "[PENDING — suggestion: Unlimited shopping lists]",
+   "vi": "[CHỜ CHỐT — gợi ý: Danh sách mua sắm không giới hạn]"
+  },
+  "paywall_continue_free": {
+   "en": "Continue with Free",
+   "vi": "Tiếp tục với bản miễn phí"
+  },
+  "paywall_cta_buy": {
+   "en": "Buy now",
+   "vi": "Mua ngay"
+  },
+  "paywall_cta_trial": {
+   "en": "Start free trial",
+   "vi": "Bắt đầu dùng thử miễn phí"
+  },
+  "paywall_fine_print": {
+   "en": "Your subscription will auto-renew unless cancelled at least 24 hours before the end of the current period. You can manage or cancel it in your [App Store / Google Play] settings. Payment is charged to your [Apple ID / Google Play] account. By continuing, you agree to our Terms of Use and Privacy Policy.",
+   "vi": "Gói sẽ tự động gia hạn trừ khi bạn hủy ít nhất 24 giờ trước khi hết chu kỳ. Bạn có thể quản lý hoặc hủy gói trong phần Cài đặt của [App Store / Google Play]. Thanh toán qua [Apple ID / tài khoản Google Play]. Bằng việc tiếp tục, bạn đồng ý với Điều khoản sử dụng và Chính sách riêng tư của chúng tôi."
+  },
+  "paywall_headline": {
+   "en": "Unlock Pantry Expiry Pro",
+   "vi": "Mở khóa Pantry Expiry Pro"
+  },
+  "paywall_price_placeholder": {
+   "en": "[PENDING — price and billing period per store-template point (2)]",
+   "vi": "[CHỜ CHỐT — giá và chu kỳ gói theo điểm (2) mẫu trang kho]"
+  },
+  "paywall_restore": {
+   "en": "Restore purchase",
+   "vi": "Khôi phục mua hàng"
+  },
+  "paywall_subheadline": {
+   "en": "Every feature, no limits.",
+   "vi": "Dùng hết mọi tính năng, không giới hạn."
+  }
+ },
+ "settings": {
+  "settings_about": {
+   "en": "About",
+   "vi": "Giới thiệu"
+  },
+  "settings_notifications": {
+   "en": "Notifications",
+   "vi": "Thông báo"
+  },
+  "settings_privacy": {
+   "en": "Privacy Policy",
+   "vi": "Chính sách riêng tư"
+  },
+  "settings_pro": {
+   "en": "Pantry Expiry Pro",
+   "vi": "Pantry Expiry Pro"
+  },
+  "settings_remind_before": {
+   "en": "Remind me before expiry",
+   "vi": "Nhắc trước hạn"
+  },
+  "settings_restore": {
+   "en": "Restore purchase",
+   "vi": "Khôi phục mua hàng"
+  },
+  "settings_support": {
+   "en": "Support",
+   "vi": "Hỗ trợ"
+  },
+  "settings_terms": {
+   "en": "Terms of Use",
+   "vi": "Điều khoản sử dụng"
+  },
+  "settings_title": {
+   "en": "Settings",
+   "vi": "Cài đặt"
+  },
+  "settings_version": {
+   "en": "Version",
+   "vi": "Phiên bản"
+  }
+ },
+ "shopping": {
+  "shopping_add": {
+   "en": "Add to shopping list",
+   "vi": "Thêm vào danh sách mua sắm"
+  },
+  "shopping_added": {
+   "en": "Added to shopping list",
+   "vi": "Đã thêm vào danh sách mua sắm"
+  },
+  "shopping_bought": {
+   "en": "Bought",
+   "vi": "Đã mua"
+  },
+  "shopping_clear_bought": {
+   "en": "Clear bought items",
+   "vi": "Xóa các món đã mua"
+  },
+  "shopping_empty": {
+   "en": "Your list is empty — items about to expire can be added here to buy again.",
+   "vi": "Danh sách trống — món sắp hết hạn có thể thêm vào đây để mua bù."
+  },
+  "shopping_title": {
+   "en": "Shopping list",
+   "vi": "Danh sách mua sắm"
+  }
+ },
+ "zones": {
+  "zone_freezer": {
+   "en": "Freezer",
+   "vi": "Tủ đông"
+  },
+  "zone_fridge": {
+   "en": "Fridge",
+   "vi": "Tủ lạnh"
+  },
+  "zone_label": {
+   "en": "Storage",
+   "vi": "Khu vực"
+  },
+  "zone_pantry": {
+   "en": "Pantry",
+   "vi": "Đồ khô"
+  }
+ }
+}

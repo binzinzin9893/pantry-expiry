@@ -1,0 +1,1651 @@
+{
+ "version": 2,
+ "note": "Bo mon mau v2 tu du lieu Muse 10 (pantry-expiry_preset-items_v1, 139 mon, da kiem chung boi Muse chinh 10/12/2026): 25 mon can cu USDA FoodKeeper/FSIS (isEstimate=false), 114 mon uoc tinh (isEstimate=true). suggestedDays la han bao quan UOC TINH theo khu vuc, chi de goi y khi nhap mon; han in tren bao bi va tinh trang thuc te luon duoc uu tien hon. Moi mon co the co nhieu dong (mot dong cho moi khu vuc bao quan phu hop).",
+ "templates": [
+  {
+   "name": "Thịt bò miếng (bít tết/thăn)",
+   "nameEn": "Beef steak / roast (raw)",
+   "zone": "fridge",
+   "suggestedDays": 3,
+   "isEstimate": false
+  },
+  {
+   "name": "Thịt bò miếng (bít tết/thăn)",
+   "nameEn": "Beef steak / roast (raw)",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": false
+  },
+  {
+   "name": "Thịt bò xay",
+   "nameEn": "Ground beef (raw)",
+   "zone": "fridge",
+   "suggestedDays": 1,
+   "isEstimate": false
+  },
+  {
+   "name": "Thịt bò xay",
+   "nameEn": "Ground beef (raw)",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": false
+  },
+  {
+   "name": "Thịt heo miếng (sườn/cốt lết)",
+   "nameEn": "Pork chops / ribs (raw)",
+   "zone": "fridge",
+   "suggestedDays": 3,
+   "isEstimate": false
+  },
+  {
+   "name": "Thịt heo miếng (sườn/cốt lết)",
+   "nameEn": "Pork chops / ribs (raw)",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": false
+  },
+  {
+   "name": "Thịt heo xay",
+   "nameEn": "Ground pork (raw)",
+   "zone": "fridge",
+   "suggestedDays": 1,
+   "isEstimate": false
+  },
+  {
+   "name": "Thịt heo xay",
+   "nameEn": "Ground pork (raw)",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": false
+  },
+  {
+   "name": "Ba chỉ heo",
+   "nameEn": "Pork belly (raw)",
+   "zone": "fridge",
+   "suggestedDays": 3,
+   "isEstimate": true
+  },
+  {
+   "name": "Ba chỉ heo",
+   "nameEn": "Pork belly (raw)",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Thịt gà nguyên con",
+   "nameEn": "Whole chicken (raw)",
+   "zone": "fridge",
+   "suggestedDays": 1,
+   "isEstimate": false
+  },
+  {
+   "name": "Thịt gà nguyên con",
+   "nameEn": "Whole chicken (raw)",
+   "zone": "freezer",
+   "suggestedDays": 365,
+   "isEstimate": false
+  },
+  {
+   "name": "Thịt gà miếng (ức/đùi/cánh)",
+   "nameEn": "Chicken pieces (raw)",
+   "zone": "fridge",
+   "suggestedDays": 1,
+   "isEstimate": false
+  },
+  {
+   "name": "Thịt gà miếng (ức/đùi/cánh)",
+   "nameEn": "Chicken pieces (raw)",
+   "zone": "freezer",
+   "suggestedDays": 270,
+   "isEstimate": false
+  },
+  {
+   "name": "Thịt gà xay",
+   "nameEn": "Ground chicken (raw)",
+   "zone": "fridge",
+   "suggestedDays": 1,
+   "isEstimate": false
+  },
+  {
+   "name": "Thịt gà xay",
+   "nameEn": "Ground chicken (raw)",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": false
+  },
+  {
+   "name": "Thịt vịt",
+   "nameEn": "Duck (raw)",
+   "zone": "fridge",
+   "suggestedDays": 1,
+   "isEstimate": true
+  },
+  {
+   "name": "Thịt vịt",
+   "nameEn": "Duck (raw)",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Cá tươi nguyên con/miếng",
+   "nameEn": "Fresh fish (raw)",
+   "zone": "fridge",
+   "suggestedDays": 1,
+   "isEstimate": false
+  },
+  {
+   "name": "Cá tươi nguyên con/miếng",
+   "nameEn": "Fresh fish (raw)",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": false
+  },
+  {
+   "name": "Cá hồi phi lê",
+   "nameEn": "Salmon fillet (raw)",
+   "zone": "fridge",
+   "suggestedDays": 1,
+   "isEstimate": false
+  },
+  {
+   "name": "Cá hồi phi lê",
+   "nameEn": "Salmon fillet (raw)",
+   "zone": "freezer",
+   "suggestedDays": 60,
+   "isEstimate": false
+  },
+  {
+   "name": "Tôm tươi",
+   "nameEn": "Fresh shrimp (raw)",
+   "zone": "fridge",
+   "suggestedDays": 2,
+   "isEstimate": true
+  },
+  {
+   "name": "Tôm tươi",
+   "nameEn": "Fresh shrimp (raw)",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Mực tươi",
+   "nameEn": "Fresh squid (raw)",
+   "zone": "fridge",
+   "suggestedDays": 1,
+   "isEstimate": true
+  },
+  {
+   "name": "Mực tươi",
+   "nameEn": "Fresh squid (raw)",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Nghêu/sò tươi còn vỏ",
+   "nameEn": "Live clams / mussels",
+   "zone": "fridge",
+   "suggestedDays": 2,
+   "isEstimate": true
+  },
+  {
+   "name": "Cua/ghẹ tươi",
+   "nameEn": "Fresh crab",
+   "zone": "fridge",
+   "suggestedDays": 1,
+   "isEstimate": true
+  },
+  {
+   "name": "Cua/ghẹ tươi",
+   "nameEn": "Fresh crab",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Thịt bò viên sống",
+   "nameEn": "Raw beef meatballs",
+   "zone": "fridge",
+   "suggestedDays": 1,
+   "isEstimate": true
+  },
+  {
+   "name": "Thịt bò viên sống",
+   "nameEn": "Raw beef meatballs",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Xúc xích tươi sống",
+   "nameEn": "Fresh sausage (raw)",
+   "zone": "fridge",
+   "suggestedDays": 1,
+   "isEstimate": false
+  },
+  {
+   "name": "Xúc xích tươi sống",
+   "nameEn": "Fresh sausage (raw)",
+   "zone": "freezer",
+   "suggestedDays": 60,
+   "isEstimate": false
+  },
+  {
+   "name": "Lòng heo/gan",
+   "nameEn": "Pork offal / liver (raw)",
+   "zone": "fridge",
+   "suggestedDays": 1,
+   "isEstimate": true
+  },
+  {
+   "name": "Lòng heo/gan",
+   "nameEn": "Pork offal / liver (raw)",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Trứng gà còn vỏ",
+   "nameEn": "Eggs in shell",
+   "zone": "fridge",
+   "suggestedDays": 21,
+   "isEstimate": false
+  },
+  {
+   "name": "Trứng vịt còn vỏ",
+   "nameEn": "Duck eggs in shell",
+   "zone": "fridge",
+   "suggestedDays": 21,
+   "isEstimate": true
+  },
+  {
+   "name": "Trứng luộc chín",
+   "nameEn": "Hard-boiled eggs",
+   "zone": "fridge",
+   "suggestedDays": 7,
+   "isEstimate": false
+  },
+  {
+   "name": "Sữa tươi thanh trùng (đã mở)",
+   "nameEn": "Fresh milk (opened)",
+   "zone": "fridge",
+   "suggestedDays": 5,
+   "isEstimate": false
+  },
+  {
+   "name": "Sữa tươi thanh trùng (đã mở)",
+   "nameEn": "Fresh milk (opened)",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": false
+  },
+  {
+   "name": "Sữa tươi tiệt trùng UHT (chưa mở)",
+   "nameEn": "UHT milk (unopened)",
+   "zone": "dryPantry",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Sữa chua",
+   "nameEn": "Yogurt",
+   "zone": "fridge",
+   "suggestedDays": 10,
+   "isEstimate": false
+  },
+  {
+   "name": "Sữa chua",
+   "nameEn": "Yogurt",
+   "zone": "freezer",
+   "suggestedDays": 30,
+   "isEstimate": false
+  },
+  {
+   "name": "Phô mai cứng (cheddar/parmesan)",
+   "nameEn": "Hard cheese",
+   "zone": "fridge",
+   "suggestedDays": 21,
+   "isEstimate": false
+  },
+  {
+   "name": "Phô mai cứng (cheddar/parmesan)",
+   "nameEn": "Hard cheese",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": false
+  },
+  {
+   "name": "Phô mai mềm (brie/cream cheese)",
+   "nameEn": "Soft cheese / cream cheese",
+   "zone": "fridge",
+   "suggestedDays": 10,
+   "isEstimate": false
+  },
+  {
+   "name": "Phô mai lát chế biến",
+   "nameEn": "Processed cheese slices",
+   "zone": "fridge",
+   "suggestedDays": 30,
+   "isEstimate": true
+  },
+  {
+   "name": "Phô mai lát chế biến",
+   "nameEn": "Processed cheese slices",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Bơ lạt/mặn",
+   "nameEn": "Butter",
+   "zone": "fridge",
+   "suggestedDays": 60,
+   "isEstimate": false
+  },
+  {
+   "name": "Bơ lạt/mặn",
+   "nameEn": "Butter",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": false
+  },
+  {
+   "name": "Kem tươi (whipping cream)",
+   "nameEn": "Whipping / heavy cream",
+   "zone": "fridge",
+   "suggestedDays": 10,
+   "isEstimate": true
+  },
+  {
+   "name": "Kem tươi (whipping cream)",
+   "nameEn": "Whipping / heavy cream",
+   "zone": "freezer",
+   "suggestedDays": 60,
+   "isEstimate": true
+  },
+  {
+   "name": "Sữa đặc (đã mở)",
+   "nameEn": "Condensed milk (opened)",
+   "zone": "fridge",
+   "suggestedDays": 14,
+   "isEstimate": true
+  },
+  {
+   "name": "Sữa hạt (đã mở)",
+   "nameEn": "Plant milk (opened)",
+   "zone": "fridge",
+   "suggestedDays": 7,
+   "isEstimate": true
+  },
+  {
+   "name": "Rau muống",
+   "nameEn": "Water spinach",
+   "zone": "fridge",
+   "suggestedDays": 3,
+   "isEstimate": true
+  },
+  {
+   "name": "Rau cải ngọt/cải thìa",
+   "nameEn": "Bok choy / mustard greens",
+   "zone": "fridge",
+   "suggestedDays": 4,
+   "isEstimate": true
+  },
+  {
+   "name": "Cải bắp",
+   "nameEn": "Cabbage",
+   "zone": "fridge",
+   "suggestedDays": 14,
+   "isEstimate": true
+  },
+  {
+   "name": "Xà lách",
+   "nameEn": "Lettuce",
+   "zone": "fridge",
+   "suggestedDays": 5,
+   "isEstimate": true
+  },
+  {
+   "name": "Rau thơm (ngò, húng, tía tô)",
+   "nameEn": "Fresh herbs",
+   "zone": "fridge",
+   "suggestedDays": 4,
+   "isEstimate": true
+  },
+  {
+   "name": "Rau thơm (ngò, húng, tía tô)",
+   "nameEn": "Fresh herbs",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Hành lá",
+   "nameEn": "Spring onions / scallions",
+   "zone": "fridge",
+   "suggestedDays": 5,
+   "isEstimate": true
+  },
+  {
+   "name": "Hành lá",
+   "nameEn": "Spring onions / scallions",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Cà chua",
+   "nameEn": "Tomatoes",
+   "zone": "fridge",
+   "suggestedDays": 7,
+   "isEstimate": true
+  },
+  {
+   "name": "Cà chua",
+   "nameEn": "Tomatoes",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Cà chua",
+   "nameEn": "Tomatoes",
+   "zone": "dryPantry",
+   "suggestedDays": 5,
+   "isEstimate": true
+  },
+  {
+   "name": "Dưa leo",
+   "nameEn": "Cucumber",
+   "zone": "fridge",
+   "suggestedDays": 7,
+   "isEstimate": true
+  },
+  {
+   "name": "Cà rốt",
+   "nameEn": "Carrots",
+   "zone": "fridge",
+   "suggestedDays": 21,
+   "isEstimate": true
+  },
+  {
+   "name": "Cà rốt",
+   "nameEn": "Carrots",
+   "zone": "freezer",
+   "suggestedDays": 270,
+   "isEstimate": true
+  },
+  {
+   "name": "Khoai tây",
+   "nameEn": "Potatoes",
+   "zone": "dryPantry",
+   "suggestedDays": 30,
+   "isEstimate": true
+  },
+  {
+   "name": "Khoai lang",
+   "nameEn": "Sweet potatoes",
+   "zone": "fridge",
+   "suggestedDays": 14,
+   "isEstimate": true
+  },
+  {
+   "name": "Khoai lang",
+   "nameEn": "Sweet potatoes",
+   "zone": "freezer",
+   "suggestedDays": 270,
+   "isEstimate": true
+  },
+  {
+   "name": "Khoai lang",
+   "nameEn": "Sweet potatoes",
+   "zone": "dryPantry",
+   "suggestedDays": 21,
+   "isEstimate": true
+  },
+  {
+   "name": "Hành tây",
+   "nameEn": "Onions",
+   "zone": "fridge",
+   "suggestedDays": 7,
+   "isEstimate": true
+  },
+  {
+   "name": "Hành tây",
+   "nameEn": "Onions",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Hành tây",
+   "nameEn": "Onions",
+   "zone": "dryPantry",
+   "suggestedDays": 30,
+   "isEstimate": true
+  },
+  {
+   "name": "Tỏi",
+   "nameEn": "Garlic",
+   "zone": "fridge",
+   "suggestedDays": 7,
+   "isEstimate": true
+  },
+  {
+   "name": "Tỏi",
+   "nameEn": "Garlic",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Tỏi",
+   "nameEn": "Garlic",
+   "zone": "dryPantry",
+   "suggestedDays": 60,
+   "isEstimate": true
+  },
+  {
+   "name": "Gừng tươi",
+   "nameEn": "Fresh ginger",
+   "zone": "fridge",
+   "suggestedDays": 21,
+   "isEstimate": true
+  },
+  {
+   "name": "Gừng tươi",
+   "nameEn": "Fresh ginger",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Ớt tươi",
+   "nameEn": "Fresh chili peppers",
+   "zone": "fridge",
+   "suggestedDays": 10,
+   "isEstimate": true
+  },
+  {
+   "name": "Ớt tươi",
+   "nameEn": "Fresh chili peppers",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Chanh/quất",
+   "nameEn": "Lime / kumquat",
+   "zone": "fridge",
+   "suggestedDays": 14,
+   "isEstimate": true
+  },
+  {
+   "name": "Chanh/quất",
+   "nameEn": "Lime / kumquat",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Bí đỏ",
+   "nameEn": "Pumpkin / winter squash",
+   "zone": "fridge",
+   "suggestedDays": 5,
+   "isEstimate": true
+  },
+  {
+   "name": "Bí đỏ",
+   "nameEn": "Pumpkin / winter squash",
+   "zone": "freezer",
+   "suggestedDays": 270,
+   "isEstimate": true
+  },
+  {
+   "name": "Bí đỏ",
+   "nameEn": "Pumpkin / winter squash",
+   "zone": "dryPantry",
+   "suggestedDays": 60,
+   "isEstimate": true
+  },
+  {
+   "name": "Bí xanh/bầu",
+   "nameEn": "Winter melon / bottle gourd",
+   "zone": "fridge",
+   "suggestedDays": 4,
+   "isEstimate": true
+  },
+  {
+   "name": "Bí xanh/bầu",
+   "nameEn": "Winter melon / bottle gourd",
+   "zone": "dryPantry",
+   "suggestedDays": 14,
+   "isEstimate": true
+  },
+  {
+   "name": "Mướp",
+   "nameEn": "Luffa",
+   "zone": "fridge",
+   "suggestedDays": 4,
+   "isEstimate": true
+  },
+  {
+   "name": "Đậu que/đậu đũa",
+   "nameEn": "Green beans / yardlong beans",
+   "zone": "fridge",
+   "suggestedDays": 5,
+   "isEstimate": true
+  },
+  {
+   "name": "Đậu que/đậu đũa",
+   "nameEn": "Green beans / yardlong beans",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Đậu bắp",
+   "nameEn": "Okra",
+   "zone": "fridge",
+   "suggestedDays": 4,
+   "isEstimate": true
+  },
+  {
+   "name": "Đậu bắp",
+   "nameEn": "Okra",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Súp lơ xanh (bông cải xanh)",
+   "nameEn": "Broccoli",
+   "zone": "fridge",
+   "suggestedDays": 5,
+   "isEstimate": true
+  },
+  {
+   "name": "Súp lơ xanh (bông cải xanh)",
+   "nameEn": "Broccoli",
+   "zone": "freezer",
+   "suggestedDays": 270,
+   "isEstimate": true
+  },
+  {
+   "name": "Súp lơ trắng",
+   "nameEn": "Cauliflower",
+   "zone": "fridge",
+   "suggestedDays": 7,
+   "isEstimate": true
+  },
+  {
+   "name": "Súp lơ trắng",
+   "nameEn": "Cauliflower",
+   "zone": "freezer",
+   "suggestedDays": 270,
+   "isEstimate": true
+  },
+  {
+   "name": "Nấm tươi (rơm, đùi gà, kim châm)",
+   "nameEn": "Fresh mushrooms",
+   "zone": "fridge",
+   "suggestedDays": 4,
+   "isEstimate": true
+  },
+  {
+   "name": "Nấm tươi (rơm, đùi gà, kim châm)",
+   "nameEn": "Fresh mushrooms",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Bắp ngô tươi",
+   "nameEn": "Fresh corn on the cob",
+   "zone": "fridge",
+   "suggestedDays": 3,
+   "isEstimate": true
+  },
+  {
+   "name": "Bắp ngô tươi",
+   "nameEn": "Fresh corn on the cob",
+   "zone": "freezer",
+   "suggestedDays": 240,
+   "isEstimate": true
+  },
+  {
+   "name": "Giá đỗ",
+   "nameEn": "Bean sprouts",
+   "zone": "fridge",
+   "suggestedDays": 2,
+   "isEstimate": true
+  },
+  {
+   "name": "Đậu hũ tươi",
+   "nameEn": "Fresh tofu",
+   "zone": "fridge",
+   "suggestedDays": 4,
+   "isEstimate": true
+  },
+  {
+   "name": "Đậu hũ tươi",
+   "nameEn": "Fresh tofu",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Măng tươi",
+   "nameEn": "Fresh bamboo shoots",
+   "zone": "fridge",
+   "suggestedDays": 4,
+   "isEstimate": true
+  },
+  {
+   "name": "Măng tươi",
+   "nameEn": "Fresh bamboo shoots",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Củ cải trắng",
+   "nameEn": "Daikon radish",
+   "zone": "fridge",
+   "suggestedDays": 14,
+   "isEstimate": true
+  },
+  {
+   "name": "Su hào",
+   "nameEn": "Kohlrabi",
+   "zone": "fridge",
+   "suggestedDays": 14,
+   "isEstimate": true
+  },
+  {
+   "name": "Cà tím",
+   "nameEn": "Eggplant",
+   "zone": "fridge",
+   "suggestedDays": 5,
+   "isEstimate": true
+  },
+  {
+   "name": "Cà tím",
+   "nameEn": "Eggplant",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Ớt chuông",
+   "nameEn": "Bell peppers",
+   "zone": "fridge",
+   "suggestedDays": 7,
+   "isEstimate": true
+  },
+  {
+   "name": "Ớt chuông",
+   "nameEn": "Bell peppers",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Chuối",
+   "nameEn": "Bananas",
+   "zone": "fridge",
+   "suggestedDays": 2,
+   "isEstimate": true
+  },
+  {
+   "name": "Chuối",
+   "nameEn": "Bananas",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Chuối",
+   "nameEn": "Bananas",
+   "zone": "dryPantry",
+   "suggestedDays": 5,
+   "isEstimate": true
+  },
+  {
+   "name": "Táo",
+   "nameEn": "Apples",
+   "zone": "fridge",
+   "suggestedDays": 21,
+   "isEstimate": true
+  },
+  {
+   "name": "Cam/quýt",
+   "nameEn": "Oranges / mandarins",
+   "zone": "fridge",
+   "suggestedDays": 21,
+   "isEstimate": true
+  },
+  {
+   "name": "Cam/quýt",
+   "nameEn": "Oranges / mandarins",
+   "zone": "dryPantry",
+   "suggestedDays": 10,
+   "isEstimate": true
+  },
+  {
+   "name": "Xoài chín",
+   "nameEn": "Ripe mango",
+   "zone": "fridge",
+   "suggestedDays": 5,
+   "isEstimate": true
+  },
+  {
+   "name": "Xoài chín",
+   "nameEn": "Ripe mango",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Dưa hấu nguyên quả",
+   "nameEn": "Whole watermelon",
+   "zone": "fridge",
+   "suggestedDays": 4,
+   "isEstimate": true
+  },
+  {
+   "name": "Dưa hấu nguyên quả",
+   "nameEn": "Whole watermelon",
+   "zone": "dryPantry",
+   "suggestedDays": 10,
+   "isEstimate": true
+  },
+  {
+   "name": "Dứa/thơm",
+   "nameEn": "Pineapple",
+   "zone": "fridge",
+   "suggestedDays": 4,
+   "isEstimate": true
+  },
+  {
+   "name": "Dứa/thơm",
+   "nameEn": "Pineapple",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Dứa/thơm",
+   "nameEn": "Pineapple",
+   "zone": "dryPantry",
+   "suggestedDays": 5,
+   "isEstimate": true
+  },
+  {
+   "name": "Đu đủ chín",
+   "nameEn": "Ripe papaya",
+   "zone": "fridge",
+   "suggestedDays": 4,
+   "isEstimate": true
+  },
+  {
+   "name": "Đu đủ chín",
+   "nameEn": "Ripe papaya",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Bơ chín",
+   "nameEn": "Ripe avocado",
+   "zone": "fridge",
+   "suggestedDays": 3,
+   "isEstimate": true
+  },
+  {
+   "name": "Bơ chín",
+   "nameEn": "Ripe avocado",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Nho",
+   "nameEn": "Grapes",
+   "zone": "fridge",
+   "suggestedDays": 7,
+   "isEstimate": true
+  },
+  {
+   "name": "Nho",
+   "nameEn": "Grapes",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Dâu tây",
+   "nameEn": "Strawberries",
+   "zone": "fridge",
+   "suggestedDays": 3,
+   "isEstimate": true
+  },
+  {
+   "name": "Dâu tây",
+   "nameEn": "Strawberries",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Thanh long",
+   "nameEn": "Dragon fruit",
+   "zone": "fridge",
+   "suggestedDays": 7,
+   "isEstimate": true
+  },
+  {
+   "name": "Thanh long",
+   "nameEn": "Dragon fruit",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Ổi",
+   "nameEn": "Guava",
+   "zone": "fridge",
+   "suggestedDays": 7,
+   "isEstimate": true
+  },
+  {
+   "name": "Mít chín (múi)",
+   "nameEn": "Ripe jackfruit flesh",
+   "zone": "fridge",
+   "suggestedDays": 4,
+   "isEstimate": true
+  },
+  {
+   "name": "Mít chín (múi)",
+   "nameEn": "Ripe jackfruit flesh",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Sầu riêng (cơm)",
+   "nameEn": "Durian flesh",
+   "zone": "fridge",
+   "suggestedDays": 3,
+   "isEstimate": true
+  },
+  {
+   "name": "Sầu riêng (cơm)",
+   "nameEn": "Durian flesh",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Chôm chôm/vải/nhãn",
+   "nameEn": "Rambutan / lychee / longan",
+   "zone": "fridge",
+   "suggestedDays": 5,
+   "isEstimate": true
+  },
+  {
+   "name": "Chôm chôm/vải/nhãn",
+   "nameEn": "Rambutan / lychee / longan",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Gạo trắng",
+   "nameEn": "White rice",
+   "zone": "dryPantry",
+   "suggestedDays": 365,
+   "isEstimate": true
+  },
+  {
+   "name": "Gạo lứt",
+   "nameEn": "Brown rice",
+   "zone": "dryPantry",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Nếp",
+   "nameEn": "Glutinous rice",
+   "zone": "dryPantry",
+   "suggestedDays": 365,
+   "isEstimate": true
+  },
+  {
+   "name": "Bún khô/miến khô",
+   "nameEn": "Dried rice noodles / glass noodles",
+   "zone": "dryPantry",
+   "suggestedDays": 365,
+   "isEstimate": true
+  },
+  {
+   "name": "Mì Ý khô (pasta)",
+   "nameEn": "Dried pasta",
+   "zone": "dryPantry",
+   "suggestedDays": 730,
+   "isEstimate": true
+  },
+  {
+   "name": "Mì gói ăn liền",
+   "nameEn": "Instant noodles",
+   "zone": "dryPantry",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Bột mì",
+   "nameEn": "Wheat flour",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Bột mì",
+   "nameEn": "Wheat flour",
+   "zone": "dryPantry",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Bột gạo/bột năng",
+   "nameEn": "Rice flour / tapioca starch",
+   "zone": "dryPantry",
+   "suggestedDays": 365,
+   "isEstimate": true
+  },
+  {
+   "name": "Đậu xanh/đậu đen khô",
+   "nameEn": "Dried mung / black beans",
+   "zone": "dryPantry",
+   "suggestedDays": 365,
+   "isEstimate": true
+  },
+  {
+   "name": "Đậu phộng/lạc khô",
+   "nameEn": "Peanuts",
+   "zone": "freezer",
+   "suggestedDays": 270,
+   "isEstimate": true
+  },
+  {
+   "name": "Đậu phộng/lạc khô",
+   "nameEn": "Peanuts",
+   "zone": "dryPantry",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Hạt điều/hạnh nhân/óc chó",
+   "nameEn": "Cashews / almonds / walnuts",
+   "zone": "freezer",
+   "suggestedDays": 365,
+   "isEstimate": true
+  },
+  {
+   "name": "Hạt điều/hạnh nhân/óc chó",
+   "nameEn": "Cashews / almonds / walnuts",
+   "zone": "dryPantry",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Đường cát",
+   "nameEn": "Granulated sugar",
+   "zone": "dryPantry",
+   "suggestedDays": 730,
+   "isEstimate": true
+  },
+  {
+   "name": "Muối",
+   "nameEn": "Salt",
+   "zone": "dryPantry",
+   "suggestedDays": 1825,
+   "isEstimate": true
+  },
+  {
+   "name": "Nước mắm (đã mở)",
+   "nameEn": "Fish sauce (opened)",
+   "zone": "dryPantry",
+   "suggestedDays": 365,
+   "isEstimate": true
+  },
+  {
+   "name": "Nước tương/xì dầu (đã mở)",
+   "nameEn": "Soy sauce (opened)",
+   "zone": "fridge",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Nước tương/xì dầu (đã mở)",
+   "nameEn": "Soy sauce (opened)",
+   "zone": "dryPantry",
+   "suggestedDays": 365,
+   "isEstimate": true
+  },
+  {
+   "name": "Dầu ăn thực vật (đã mở)",
+   "nameEn": "Cooking oil (opened)",
+   "zone": "dryPantry",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Dầu ô liu (đã mở)",
+   "nameEn": "Olive oil (opened)",
+   "zone": "dryPantry",
+   "suggestedDays": 365,
+   "isEstimate": true
+  },
+  {
+   "name": "Giấm ăn",
+   "nameEn": "Vinegar",
+   "zone": "dryPantry",
+   "suggestedDays": 730,
+   "isEstimate": true
+  },
+  {
+   "name": "Tương ớt/tương cà (đã mở)",
+   "nameEn": "Chili sauce / ketchup (opened)",
+   "zone": "fridge",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Tương ớt/tương cà (đã mở)",
+   "nameEn": "Chili sauce / ketchup (opened)",
+   "zone": "dryPantry",
+   "suggestedDays": 30,
+   "isEstimate": true
+  },
+  {
+   "name": "Mắm tôm/mắm ruốc (đã mở)",
+   "nameEn": "Shrimp paste (opened)",
+   "zone": "fridge",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Mắm tôm/mắm ruốc (đã mở)",
+   "nameEn": "Shrimp paste (opened)",
+   "zone": "dryPantry",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Tiêu đen xay/hạt",
+   "nameEn": "Black pepper",
+   "zone": "dryPantry",
+   "suggestedDays": 365,
+   "isEstimate": true
+  },
+  {
+   "name": "Bột ngọt/hạt nêm",
+   "nameEn": "MSG / seasoning powder",
+   "zone": "dryPantry",
+   "suggestedDays": 365,
+   "isEstimate": true
+  },
+  {
+   "name": "Cà phê hạt/bột (đã mở)",
+   "nameEn": "Coffee beans / ground (opened)",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Cà phê hạt/bột (đã mở)",
+   "nameEn": "Coffee beans / ground (opened)",
+   "zone": "dryPantry",
+   "suggestedDays": 30,
+   "isEstimate": true
+  },
+  {
+   "name": "Trà khô",
+   "nameEn": "Dried tea leaves",
+   "zone": "dryPantry",
+   "suggestedDays": 365,
+   "isEstimate": true
+  },
+  {
+   "name": "Mật ong",
+   "nameEn": "Honey",
+   "zone": "dryPantry",
+   "suggestedDays": 730,
+   "isEstimate": true
+  },
+  {
+   "name": "Đồ hộp thịt/cá (chưa mở)",
+   "nameEn": "Canned meat / fish (unopened)",
+   "zone": "dryPantry",
+   "suggestedDays": 730,
+   "isEstimate": true
+  },
+  {
+   "name": "Đồ hộp rau/đậu (chưa mở)",
+   "nameEn": "Canned vegetables / beans (unopened)",
+   "zone": "dryPantry",
+   "suggestedDays": 730,
+   "isEstimate": true
+  },
+  {
+   "name": "Cá khô/tôm khô",
+   "nameEn": "Dried fish / dried shrimp",
+   "zone": "fridge",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Cá khô/tôm khô",
+   "nameEn": "Dried fish / dried shrimp",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Cá khô/tôm khô",
+   "nameEn": "Dried fish / dried shrimp",
+   "zone": "dryPantry",
+   "suggestedDays": 30,
+   "isEstimate": true
+  },
+  {
+   "name": "Bánh tráng khô",
+   "nameEn": "Dried rice paper",
+   "zone": "dryPantry",
+   "suggestedDays": 365,
+   "isEstimate": true
+  },
+  {
+   "name": "Rong biển khô",
+   "nameEn": "Dried seaweed",
+   "zone": "dryPantry",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Nấm khô (đông cô, mộc nhĩ)",
+   "nameEn": "Dried mushrooms / wood ear",
+   "zone": "dryPantry",
+   "suggestedDays": 365,
+   "isEstimate": true
+  },
+  {
+   "name": "Bánh mì sandwich",
+   "nameEn": "Sandwich bread",
+   "zone": "fridge",
+   "suggestedDays": 5,
+   "isEstimate": true
+  },
+  {
+   "name": "Bánh mì sandwich",
+   "nameEn": "Sandwich bread",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Bánh mì sandwich",
+   "nameEn": "Sandwich bread",
+   "zone": "dryPantry",
+   "suggestedDays": 5,
+   "isEstimate": true
+  },
+  {
+   "name": "Bánh mì ổ/baguette",
+   "nameEn": "Baguette",
+   "zone": "fridge",
+   "suggestedDays": 2,
+   "isEstimate": true
+  },
+  {
+   "name": "Bánh mì ổ/baguette",
+   "nameEn": "Baguette",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Bánh mì ổ/baguette",
+   "nameEn": "Baguette",
+   "zone": "dryPantry",
+   "suggestedDays": 2,
+   "isEstimate": true
+  },
+  {
+   "name": "Bánh bao tươi",
+   "nameEn": "Steamed buns (fresh)",
+   "zone": "fridge",
+   "suggestedDays": 3,
+   "isEstimate": true
+  },
+  {
+   "name": "Bánh bao tươi",
+   "nameEn": "Steamed buns (fresh)",
+   "zone": "freezer",
+   "suggestedDays": 60,
+   "isEstimate": true
+  },
+  {
+   "name": "Chả lụa/giò lụa",
+   "nameEn": "Vietnamese pork sausage (cha lua)",
+   "zone": "fridge",
+   "suggestedDays": 4,
+   "isEstimate": true
+  },
+  {
+   "name": "Chả lụa/giò lụa",
+   "nameEn": "Vietnamese pork sausage (cha lua)",
+   "zone": "freezer",
+   "suggestedDays": 60,
+   "isEstimate": true
+  },
+  {
+   "name": "Xúc xích đóng gói (đã mở)",
+   "nameEn": "Packaged sausages (opened)",
+   "zone": "fridge",
+   "suggestedDays": 7,
+   "isEstimate": false
+  },
+  {
+   "name": "Xúc xích đóng gói (đã mở)",
+   "nameEn": "Packaged sausages (opened)",
+   "zone": "freezer",
+   "suggestedDays": 60,
+   "isEstimate": false
+  },
+  {
+   "name": "Thịt nguội/ham lát (đã mở)",
+   "nameEn": "Deli ham slices (opened)",
+   "zone": "fridge",
+   "suggestedDays": 4,
+   "isEstimate": false
+  },
+  {
+   "name": "Thịt nguội/ham lát (đã mở)",
+   "nameEn": "Deli ham slices (opened)",
+   "zone": "freezer",
+   "suggestedDays": 60,
+   "isEstimate": false
+  },
+  {
+   "name": "Bacon/thịt xông khói (đã mở)",
+   "nameEn": "Bacon (opened)",
+   "zone": "fridge",
+   "suggestedDays": 7,
+   "isEstimate": false
+  },
+  {
+   "name": "Bacon/thịt xông khói (đã mở)",
+   "nameEn": "Bacon (opened)",
+   "zone": "freezer",
+   "suggestedDays": 30,
+   "isEstimate": false
+  },
+  {
+   "name": "Lạp xưởng",
+   "nameEn": "Chinese sausage (lap xuong)",
+   "zone": "fridge",
+   "suggestedDays": 30,
+   "isEstimate": true
+  },
+  {
+   "name": "Lạp xưởng",
+   "nameEn": "Chinese sausage (lap xuong)",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Lạp xưởng",
+   "nameEn": "Chinese sausage (lap xuong)",
+   "zone": "dryPantry",
+   "suggestedDays": 30,
+   "isEstimate": true
+  },
+  {
+   "name": "Khô bò/khô gà",
+   "nameEn": "Beef / chicken jerky",
+   "zone": "fridge",
+   "suggestedDays": 30,
+   "isEstimate": true
+  },
+  {
+   "name": "Khô bò/khô gà",
+   "nameEn": "Beef / chicken jerky",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Khô bò/khô gà",
+   "nameEn": "Beef / chicken jerky",
+   "zone": "dryPantry",
+   "suggestedDays": 30,
+   "isEstimate": true
+  },
+  {
+   "name": "Kim chi",
+   "nameEn": "Kimchi",
+   "zone": "fridge",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Dưa muối/cà muối",
+   "nameEn": "Pickled mustard greens / eggplant",
+   "zone": "fridge",
+   "suggestedDays": 30,
+   "isEstimate": true
+  },
+  {
+   "name": "Cơm nguội/cơm nấu chín",
+   "nameEn": "Cooked rice",
+   "zone": "fridge",
+   "suggestedDays": 3,
+   "isEstimate": false
+  },
+  {
+   "name": "Cơm nguội/cơm nấu chín",
+   "nameEn": "Cooked rice",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": false
+  },
+  {
+   "name": "Món nấu chín còn thừa (thịt/cá)",
+   "nameEn": "Cooked leftovers with meat/fish",
+   "zone": "fridge",
+   "suggestedDays": 3,
+   "isEstimate": false
+  },
+  {
+   "name": "Món nấu chín còn thừa (thịt/cá)",
+   "nameEn": "Cooked leftovers with meat/fish",
+   "zone": "freezer",
+   "suggestedDays": 60,
+   "isEstimate": false
+  },
+  {
+   "name": "Canh/súp nấu chín",
+   "nameEn": "Cooked soup / stew",
+   "zone": "fridge",
+   "suggestedDays": 3,
+   "isEstimate": false
+  },
+  {
+   "name": "Canh/súp nấu chín",
+   "nameEn": "Cooked soup / stew",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": false
+  },
+  {
+   "name": "Nước dùng hầm xương",
+   "nameEn": "Homemade stock / broth",
+   "zone": "fridge",
+   "suggestedDays": 3,
+   "isEstimate": false
+  },
+  {
+   "name": "Nước dùng hầm xương",
+   "nameEn": "Homemade stock / broth",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": false
+  },
+  {
+   "name": "Pizza còn thừa",
+   "nameEn": "Leftover pizza",
+   "zone": "fridge",
+   "suggestedDays": 3,
+   "isEstimate": false
+  },
+  {
+   "name": "Pizza còn thừa",
+   "nameEn": "Leftover pizza",
+   "zone": "freezer",
+   "suggestedDays": 60,
+   "isEstimate": false
+  },
+  {
+   "name": "Bún/phở tươi",
+   "nameEn": "Fresh rice noodles",
+   "zone": "fridge",
+   "suggestedDays": 3,
+   "isEstimate": true
+  },
+  {
+   "name": "Bún/phở tươi",
+   "nameEn": "Fresh rice noodles",
+   "zone": "freezer",
+   "suggestedDays": 30,
+   "isEstimate": true
+  },
+  {
+   "name": "Hoành thánh/sủi cảo đông lạnh",
+   "nameEn": "Frozen wontons / dumplings",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Chả giò/nem rán đông lạnh",
+   "nameEn": "Frozen spring rolls",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Khoai tây chiên đông lạnh",
+   "nameEn": "Frozen french fries",
+   "zone": "freezer",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Rau củ hỗn hợp đông lạnh",
+   "nameEn": "Frozen mixed vegetables",
+   "zone": "freezer",
+   "suggestedDays": 240,
+   "isEstimate": true
+  },
+  {
+   "name": "Kem hộp",
+   "nameEn": "Ice cream",
+   "zone": "freezer",
+   "suggestedDays": 60,
+   "isEstimate": true
+  },
+  {
+   "name": "Mayonnaise (đã mở)",
+   "nameEn": "Mayonnaise (opened)",
+   "zone": "fridge",
+   "suggestedDays": 60,
+   "isEstimate": true
+  },
+  {
+   "name": "Bơ đậu phộng (đã mở)",
+   "nameEn": "Peanut butter (opened)",
+   "zone": "fridge",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Bơ đậu phộng (đã mở)",
+   "nameEn": "Peanut butter (opened)",
+   "zone": "dryPantry",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Mứt trái cây (đã mở)",
+   "nameEn": "Fruit jam (opened)",
+   "zone": "fridge",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Nước ngọt có ga (chưa mở)",
+   "nameEn": "Soda (unopened)",
+   "zone": "dryPantry",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Bia lon/chai (chưa mở)",
+   "nameEn": "Beer (unopened)",
+   "zone": "dryPantry",
+   "suggestedDays": 180,
+   "isEstimate": true
+  },
+  {
+   "name": "Rượu vang đỏ (đã mở)",
+   "nameEn": "Red wine (opened)",
+   "zone": "dryPantry",
+   "suggestedDays": 4,
+   "isEstimate": true
+  },
+  {
+   "name": "Nước ép trái cây (đã mở)",
+   "nameEn": "Fruit juice (opened)",
+   "zone": "fridge",
+   "suggestedDays": 5,
+   "isEstimate": true
+  },
+  {
+   "name": "Nước ép trái cây (đã mở)",
+   "nameEn": "Fruit juice (opened)",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  },
+  {
+   "name": "Nước dừa tươi",
+   "nameEn": "Fresh coconut water",
+   "zone": "fridge",
+   "suggestedDays": 2,
+   "isEstimate": true
+  },
+  {
+   "name": "Nước dừa tươi",
+   "nameEn": "Fresh coconut water",
+   "zone": "freezer",
+   "suggestedDays": 90,
+   "isEstimate": true
+  }
+ ]
+}
